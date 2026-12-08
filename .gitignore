@@ -1,0 +1,28 @@
+.DS_Store
+
+# Documente interne: rămân doar local, nu intră în repo public
+RESEARCH-AGENTII.md
+CONTINUT-LANDING.md
+
+# Media: în repo intră doar fișierele folosite de landing
+media/*
+!media/bpay/
+media/bpay/*
+!media/bpay/card-kv-debit-1000.webp
+!media/bpay/hover.mp4
+!media/rendly/
+media/rendly/*
+!media/rendly/hover-demo.mp4
+!media/rendly/poster-1.webp
+!media/robertino/
+media/robertino/*
+!media/robertino/campaign-anniversary-1000.webp
+!media/robertino/campaign-black-friday-1000.webp
+!media/robertino/campaign-easter-1000.webp
+!media/robertino/campaign-mos-craciun-1000.webp
+!media/robertino/campaign-top3-1000.webp
+!media/robertino/catalog-ad-carseat.webp
+!media/robertino/catalog-ad-highchair.webp
+!media/robertino/catalog-ad-stroller.webp
+!media/robertino/cover.webp
+!media/robertino/hover.mp4
