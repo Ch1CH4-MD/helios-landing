@@ -41,6 +41,70 @@
   $('.mnav-close').addEventListener('click', () => menu(false));
   $$('.mnav a').forEach((a) => a.addEventListener('click', () => menu(false)));
 
+  /* ---------- hero: tunelul de ecrane ---------- */
+  // Fiecare ecran pornește mic din centru (departe), vine spre privitor și trece pe lângă el,
+  // apoi reapare în fund. Blur de mișcare aproape de cameră, gri în depărtare.
+  const warp = $('#warp');
+  if (warp) {
+    const stage = $('.warp-stage', warp);
+    let shots = [];
+    try { shots = JSON.parse(warp.dataset.shots); } catch { /* fără ecrane */ }
+    const small = innerWidth < 768;
+    const N = Math.min(shots.length, small ? 12 : 16);
+    const radius = () => (small ? 0.75 : 0.85) + Math.random() * 0.3; // cât de departe de centru trec ecranele
+    const FAR = -3600, NEAR = 700, SPAN = NEAR - FAR;
+    const SPEED = small ? 950 : 1250; // adâncime parcursă pe secundă
+    const GOLDEN = 2.39996; // unghiul de aur: ecranele se împrăștie uniform în jurul centrului
+    const TILT = small ? 38 : 50;
+    const cards = [];
+    for (let i = 0; i < N; i++) {
+      const [src, w, h] = shots[i];
+      const ratio = h / w;
+      const width = (small ? 190 : 280) * (0.8 + Math.random() * 0.45) * (ratio > 1.3 ? 0.65 : 1);
+      const el = document.createElement('figure');
+      el.className = 'warp-card';
+      el.style.cssText = `width:${width}px;height:${width * ratio}px;margin:${-width * ratio / 2}px 0 0 ${-width / 2}px`;
+      el.innerHTML = `<img src="${src}" alt="" decoding="async">`;
+      stage.append(el);
+      cards.push({ el, angle: i * GOLDEN, rad: radius(), z: FAR + (i / N) * SPAN });
+    }
+
+    let last = 0, raf = 0, boost = 0, lastY = scrollY;
+    const frame = (now) => {
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      const v = SPEED * (1 + boost);
+      boost *= 0.93;
+      const W = innerWidth * 0.5, H = innerHeight * 0.5;
+      for (const c of cards) {
+        c.z += v * dt;
+        if (c.z > NEAR) { c.z -= SPAN; c.angle += GOLDEN * 5; c.rad = radius(); }
+        const cx = Math.cos(c.angle), cy = Math.sin(c.angle);
+        const t = (c.z - FAR) / SPAN; // 0 = în fund, 1 = a trecut de privitor
+        // ecranele se înclină spre centru, ca pereții unui tunel
+        const ry = -Math.sign(cx) * TILT * Math.abs(cx);
+        const rx = Math.sign(cy) * TILT * Math.abs(cy);
+        const blur = c.z > -250 ? Math.min(12, (c.z + 250) / 70) : t < 0.22 ? (1 - t / 0.22) * 3 : 0;
+        c.el.style.transform = `translate3d(${cx * c.rad * W}px, ${cy * c.rad * H}px, ${c.z}px) rotateY(${ry}deg) rotateX(${rx}deg)`;
+        c.el.style.opacity = Math.min(1, t / 0.16).toFixed(3);
+        c.el.style.filter = `blur(${blur.toFixed(1)}px) grayscale(${Math.max(0, 1 - t * 1.7).toFixed(2)})`;
+      }
+      if (!reduce) raf = requestAnimationFrame(frame);
+    };
+    const start = () => { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(frame); } };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    frame(0); // poziția inițială (și imaginea statică dacă mișcarea e redusă)
+    // Rulează doar cât hero-ul e pe ecran și tab-ul e deschis.
+    let heroVisible = true;
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; heroVisible && !document.hidden ? start() : stop(); }).observe(warp);
+    document.addEventListener('visibilitychange', () => (document.hidden || !heroVisible ? stop() : start()));
+    // La derulare, tunelul accelerează scurt.
+    addEventListener('scroll', () => {
+      boost = Math.min(4, boost + Math.abs(scrollY - lastY) / 90);
+      lastY = scrollY;
+    }, { passive: true });
+  }
+
   /* ---------- apariție la derulare ---------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }

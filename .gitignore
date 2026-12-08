@@ -10,6 +10,15 @@ media/*
 media/bpay/*
 !media/bpay/card-kv-debit-1000.webp
 !media/bpay/hover.mp4
+!media/bpay/app-concept-screens-1000.webp
+!media/bpay/applepay-provisioning-splash-1000.webp
+!media/bpay/aso-app-store-1000.webp
+!media/freelance/
+media/freelance/*
+!media/freelance/notre-desktop-1000.webp
+!media/freelance/identitystore-desktop-1000.webp
+!media/freelance/tehtrans-facade-1000.webp
+!media/freelance/italgusto-packaging-1000.webp
 !media/rendly/
 media/rendly/*
 !media/rendly/hover-demo.mp4
@@ -26,3 +35,6 @@ media/robertino/*
 !media/robertino/catalog-ad-stroller.webp
 !media/robertino/cover.webp
 !media/robertino/hover.mp4
+!media/robertino/mock-home-1000.webp
+!media/robertino/mock-checkout-1000.webp
+!media/robertino/home-categories-1000.webp
