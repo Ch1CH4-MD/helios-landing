@@ -57,8 +57,8 @@
     const legend = document.createElement('ul'); legend.className = 'order-legend'; track_.after(legend);
     const total = $('#order-total'), text = $('#order-text'), result = $('.order-result', order);
     const TEXT = {
-      good: 'Cu un produs cu marjă bună, după toate cheltuielile îți rămân 80 de lei din fiecare comandă.',
-      bad: 'Aceeași reclamă, același preț. Dar produsul costă cu 100 de lei mai mult, și pierzi 20 de lei la fiecare comandă. Cu cât vinzi mai mult, cu atât pierzi mai mult.',
+      good: 'Cu un produs cu marjă bună, după toate cheltuielile îți rămân 200 de lei din fiecare comandă.',
+      bad: 'Aceeași reclamă, același preț. Dar produsul costă cu 220 de lei mai mult, și pierzi 20 de lei la fiecare comandă. Cu cât vinzi mai mult, cu atât pierzi mai mult.',
     };
     const render = (sc) => {
       order.dataset.scenario = sc;
@@ -70,12 +70,13 @@
         s.style.width = `${w * 100}%`;
         s.querySelector('b').textContent = v > 0 ? `${v} lei` : '';
         s.classList.toggle('wide', w > 0.1);
+        s.classList.toggle('zero', w === 0);
       });
       legend.innerHTML = segs.map((s) => {
         const v = +s.dataset[sc];
         const isProfit = s.classList.contains('s-profit');
         const label = isProfit ? (v < 0 ? 'Pierzi' : 'Îți rămâne') : s.querySelector('em').textContent;
-        return `<li class="${isProfit && v < 0 ? 'neg' : ''}"><i class="${s.classList[1]}"></i><span>${label}</span><b>${isProfit && v > 0 ? '+' : ''}${v} lei</b></li>`;
+        return `<li class="${isProfit && v < 0 ? 'neg' : ''}"><i class="${s.classList[1]}"></i><span>${label}</span><b>${v < 0 ? '−' : isProfit ? '+' : ''}${Math.abs(v)} lei</b></li>`;
       }).join('');
       total.textContent = `${profit > 0 ? '+' : '−'}${Math.abs(profit)} lei`;
       result.classList.toggle('neg', profit < 0);

@@ -42,6 +42,7 @@ a.kpi { text-decoration: none; color: inherit; }
 .s-ads { background: var(--sun); }
 .s-profit { background: #fff; border: 2px solid #111; }
 .s-profit b { color: #111; }
+.seg.zero { border-width: 0; }
 .order-mark { position: absolute; top: 0; bottom: -10px; left: calc(1000 / 1100 * 100%); border-left: 1.5px dashed #111; }
 .order-mark span { position: absolute; top: 0; right: 8px; font: 400 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: var(--muted); }
 .order-loss { position: absolute; top: 34px; height: 76px; left: calc(1000 / 1100 * 100%); width: 0; border-radius: 4px; background: repeating-linear-gradient(135deg, var(--loss) 0 6px, #f6c9c6 6px 11px); transition: width 1.1s var(--ease) .5s; }
