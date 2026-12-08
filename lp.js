@@ -50,15 +50,15 @@
   /* ---------- [02] infograficul comenzii ---------- */
   const order = $('#order');
   if (order) {
-    const SCALE = 1100; // lățimea barei în lei; linia punctată marchează 1 000
+    const SCALE = 1320; // lățimea barei în lei; linia punctată marchează prețul comenzii, 1 200
     const segs = $$('.seg', order);
     const track_ = $('.order-track', order);
     const loss = document.createElement('i'); loss.className = 'order-loss'; track_.append(loss);
     const legend = document.createElement('ul'); legend.className = 'order-legend'; track_.after(legend);
     const total = $('#order-total'), text = $('#order-text'), result = $('.order-result', order);
     const TEXT = {
-      good: 'Cu un produs cu marjă bună, după toate cheltuielile îți rămân 200 de lei din fiecare comandă.',
-      bad: 'Aceeași reclamă, același preț. Dar produsul costă cu 220 de lei mai mult, și pierzi 20 de lei la fiecare comandă. Cu cât vinzi mai mult, cu atât pierzi mai mult.',
+      good: 'Cu un produs cu marjă bună, după toate cheltuielile îți rămân 254 de lei din fiecare comandă.',
+      bad: 'Aceeași reclamă, același preț. Dar produsul costă cu 274 de lei mai mult, și pierzi 20 de lei la fiecare comandă. Cu cât vinzi mai mult, cu atât pierzi mai mult.',
     };
     const render = (sc) => {
       order.dataset.scenario = sc;
