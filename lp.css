@@ -305,6 +305,85 @@ a.kpi { text-decoration: none; color: inherit; }
   .ftr { padding-bottom: 110px; }
 }
 
+/* ---------- landing Dev: comparația (vibe coding / clasic / noi) ---------- */
+.vs { width: min(1100px, 100%); margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-align: left; }
+.vs-row { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); border-top: 1px solid var(--line); }
+.vs-row:first-child { border-top: 0; }
+.vs-row > * { padding: 18px 20px; }
+.vs-row > b { font-weight: 500; font-size: 15px; align-self: center; }
+.vs-head > span { font: 400 10px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.vs-head .ours { background: #111; color: #fff; }
+.vs .m.ours { background: rgba(239,106,31,.06); }
+.m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.m i { width: 18px; height: 6px; border-radius: 3px; background: var(--line); transition: background .5s var(--ease); }
+.vs.in .m i:nth-child(-n+5) { transition-delay: calc(var(--k, 0) * 90ms); }
+.m i:nth-child(1) { --k: 1; } .m i:nth-child(2) { --k: 2; } .m i:nth-child(3) { --k: 3; } .m i:nth-child(4) { --k: 4; } .m i:nth-child(5) { --k: 5; }
+.vs.in .m i:nth-child(1) { background: #111; }
+.vs.in .m[style*="--v:2"] i:nth-child(-n+2), .vs.in .m[style*="--v:3"] i:nth-child(-n+3), .vs.in .m[style*="--v:4"] i:nth-child(-n+4), .vs.in .m[style*="--v:5"] i { background: #111; }
+.vs.in .m.ours i:nth-child(1), .vs.in .m.ours[style*="--v:4"] i:nth-child(-n+4), .vs.in .m.ours[style*="--v:5"] i { background: var(--sun); }
+.m em { width: 100%; margin-top: 6px; font-style: normal; font-size: 13px; color: var(--muted); }
+.m.ours em { color: #111; font-weight: 500; }
+.vs .order-note { padding: 14px 20px; margin: 0; border-top: 1px solid var(--line); }
+@media (max-width: 767px) {
+  .vs-row { grid-template-columns: repeat(3, 1fr); }
+  .vs-row > b { grid-column: 1 / -1; padding-bottom: 0; }
+  .vs-head > span:first-child { display: none; }
+  .vs-row > * { padding: 14px 10px; }
+  .m i { width: 12px; }
+  .m em { font-size: 12px; }
+}
+
+/* ---------- landing Dev: pachete ---------- */
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 2.4vw, 32px); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+.plan .price { font: 500 clamp(2.4rem, 3.6vw, 3.4rem)/1 var(--font); letter-spacing: -.04em; }
+.plan .price small { display: block; margin-bottom: 6px; font: 400 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.plan .for { margin: 0; font-weight: 500; font-size: 15px; }
+.plan .dash { flex: 1; gap: 8px; font-size: 14.5px; }
+.plan .term { padding-top: 14px; border-top: 1px dashed var(--line-strong); }
+.plan .btn { width: 100%; }
+.plan.hot { background: var(--night); color: #fff; border-color: var(--night); box-shadow: 0 30px 60px rgba(0,0,0,.18); }
+.plan.hot .mono, .plan.hot .price small, .plan.hot .term { color: #a3a3a3; }
+.plan.hot .term { border-color: #3f3f46; }
+.plan.hot .dash li::before { background: var(--sun); }
+.plan.hot .btn-primary { background: var(--sun); color: #fff; }
+.plan.hot .btn-primary::before { background: #fff; }
+.plan.hot .btn-primary:hover { color: #111; }
+.plan .badge { position: absolute; top: -12px; right: 20px; padding: 6px 12px; border-radius: 999px; background: var(--sun); color: #fff; font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.plan.custom { background: transparent; border-style: dashed; border-color: var(--line-strong); }
+.plan.custom .price { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
+.plans-note { margin: 24px 0 0; font-size: 14px; color: var(--muted); max-width: 48rem; }
+@media (max-width: 1100px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .plans { grid-template-columns: 1fr; } }
+
+/* ---------- landing Dev: logouri în stack ---------- */
+.pill.lg { gap: 8px; font-size: 11px; padding: 8px 13px; }
+.pill.lg img { width: 15px; height: 15px; flex: none; opacity: .85; transition: filter .3s; }
+.pill.lg:hover img { filter: invert(1); opacity: 1; }
+
+/* ---------- landing Dev: AI vs programator + proiecte lansate ---------- */
+.ai-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: clamp(48px, 6vw, 80px); }
+.ai-col { padding: clamp(22px, 2.6vw, 34px); border: 1px solid #27272a; border-radius: 20px; background: #111113; }
+.ai-col .mono { color: #a3a3a3; display: block; margin-bottom: 18px; }
+.ai-col .dash li { color: #d4d4d8; }
+.ai-col .dash li::before { background: #52525b; }
+.ai-col.me { border-color: var(--sun); background: linear-gradient(160deg, rgba(239,106,31,.12), #111113 55%); }
+.ai-col.me .mono { color: var(--sun); }
+.ai-col.me .dash li { color: #fff; }
+.ai-col.me .dash li::before { background: var(--sun); }
+.launched-title { color: #fff; font-size: clamp(1.4rem, 2.4vw, 2rem); margin-bottom: 24px; }
+.launched { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.lc { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border: 1px solid #27272a; border-radius: 14px; background: #111113; color: #fff; text-decoration: none; transition: border-color .3s, transform .3s var(--ease); }
+.lc:hover { border-color: #a3a3a3; transform: translateY(-2px); }
+.lc .mono { color: #a3a3a3; }
+.lc b { font-weight: 500; font-size: 1.25rem; letter-spacing: -.01em; }
+.lc small { font-size: 13px; color: #71717a; }
+.lc:hover small { color: var(--sun); }
+@media (max-width: 767px) { .ai-split { grid-template-columns: 1fr; } }
+
+/* progresul formularului: oricâți pași */
+.apply-progress ol { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+
 /* ---------- mobil: margini laterale mai mici ---------- */
 @media (max-width: 767px) {
   :root { --pad: 16px; }
@@ -321,6 +400,8 @@ a.kpi { text-decoration: none; color: inherit; }
   .mc .mono, .mc h3, .mc p { padding: 0 4px; }
   .mc-nums { padding: 14px 4px 0; }
   .fit-col { padding: 20px 16px; border-radius: 16px; }
+  .plan { padding: 22px 16px; border-radius: 16px; }
+  .ai-col { padding: 20px 16px; border-radius: 16px; }
   .apply-form { padding: 18px 14px; border-radius: 16px; }
   .marquee { margin: 56px 0; }
 }

@@ -267,7 +267,8 @@
     };
     form.addEventListener('change', (e) => {
       e.target.closest('.chips')?.classList.remove('err');
-      if (e.target.name === 'video') $('.video-nudge', form).hidden = e.target.value !== 'Nu încă';
+      const nudge = $('.video-nudge', form);
+      if (e.target.name === 'video' && nudge) nudge.hidden = e.target.value !== 'Nu încă';
       if (!started) { started = true; track('form_start'); }
     });
     next.addEventListener('click', () => {
@@ -278,16 +279,30 @@
     });
     back.addEventListener('click', () => show(cur - 1));
 
-    const summary = (d) => [
-      'Bună ziua! Am completat formularul de pe site-ul Helios Systems.',
-      `Magazin: ${d.site} (${d.categorie}, vinde online de ${d.vechime})`,
-      `Vânzări pe lună: ${d.vanzari} · Comanda medie: ${d.comanda} · Marja: ${d.marja} · Buget reclamă: ${d.buget}`,
-      `Reclama acum: ${d.cine} · Vede sursa comenzilor: ${d.masurare}${d.sezon ? ` · Lunile bune: ${d.sezon}` : ''}`,
-      `Obiectiv (6 luni): ${d.obiectiv}`,
-      d.obstacol ? `Ce l-a oprit: ${d.obstacol}` : '',
-      `Start: ${d.start} · Video: ${d.video}`,
-      `Nume: ${d.nume} · Telefon: ${d.telefon} · Contact preferat: ${d.contact}`,
-    ].filter(Boolean).join('\n');
+    // Mesajul pentru WhatsApp se construiește din întrebările de pe pagină, deci merge pe orice landing.
+    const summary = () => {
+      const lines = ['Bună ziua! Am completat formularul de pe site-ul Helios Systems.'];
+      steps.forEach((s) => {
+        $$('.fld', s).forEach((f) => {
+          const input = $('input, textarea', f);
+          if (input?.value.trim()) lines.push(`${f.firstChild.textContent.trim()}: ${input.value.trim()}`);
+        });
+        $$('.q', s).forEach((q) => {
+          const group = q.nextElementSibling;
+          const picked = group ? $$('input:checked', group).map((i) => i.value) : [];
+          if (picked.length) lines.push(`${q.firstChild.textContent.trim()}: ${picked.join(', ')}`);
+        });
+      });
+      return lines.join('\n');
+    };
+
+    // Butoanele „Alege pachetul” bifează răspunsul în formular.
+    $$('[data-pick]').forEach((a) => a.addEventListener('click', () => {
+      const [name, value] = a.dataset.pick.split('=');
+      const input = $$(`input[name="${name}"]`, form).find((i) => i.value === value);
+      if (input) { input.checked = true; input.dispatchEvent(new Event('change', { bubbles: true })); }
+      track('package_pick', { package: value });
+    }));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -298,7 +313,8 @@
       const data = {};
       new FormData(form).forEach((v, k) => { data[k] = data[k] ? `${data[k]}, ${v}` : v; });
       // Calificare: ajunge în Meta prin GTM (Pixel + Conversions API) ca parametri ai lead-ului.
-      track('lead_submit', { marja: data.marja, vanzari: data.vanzari, buget: data.buget, video: data.video, start: data.start });
+      const QUALIFY = ['marja', 'vanzari', 'buget', 'video', 'start', 'pachet', 'proiect', 'termen'];
+      track('lead_submit', Object.fromEntries(QUALIFY.filter((k) => data[k]).map((k) => [k, data[k]])));
 
       if (LEAD_ENDPOINT) {
         submit.disabled = true; submit.textContent = 'Se trimite…';
@@ -311,7 +327,7 @@
           return;
         }
       } else {
-        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(summary(data))}`, '_blank', 'noopener');
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(summary())}`, '_blank', 'noopener');
       }
       steps.forEach((s) => { s.hidden = true; });
       $('.apply-nav', form).hidden = true;

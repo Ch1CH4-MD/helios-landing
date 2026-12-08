@@ -4,10 +4,11 @@
 | Fișier | Ce e |
 |---|---|
 | `marketing.html` | Landingul pentru Digital Marketing (LP-1, „Economia înainte de reclamă”) |
+| `dev.html` | Landingul pentru Development („Development asumat”, pachete €500 / €1 200 / €2 000) |
 | `shared.css` | Sistemul de design preluat de pe ion-roman.vercel.app (neschimbat) |
 | `lp.css` | Componentele noi ale landingului (infografic, derulare orizontală, formular…) |
 | `lp.js` | Comportament + măsurare (dataLayer) |
-| `media/` | Imaginile și clipurile folosite pe landing |
+| `media/` | Imaginile și clipurile folosite pe landinguri; `media/logos/` = logourile stack-ului (Simple Icons, CC0) |
 | `index.html` | Redirecționează spre `marketing.html` |
 
 Se deschide direct: dublu-click pe `marketing.html`.
