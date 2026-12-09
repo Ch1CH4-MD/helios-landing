@@ -57,7 +57,8 @@ a.kpi { text-decoration: none; color: inherit; }
 .s-product { background: #111; }
 .s-ship { background: #5f6368; }
 .s-return { background: #a3a3a3; }
-.s-ads { background: var(--sun); }
+/* Nu folosi „ads” în numele claselor: blocker-ele de reclame le ascund (display: none). */
+.s-mkt { background: var(--sun); }
 .s-profit { background: #fff; border: 2px solid #111; }
 .s-profit b { color: #111; }
 .seg.zero { border-width: 0; }
