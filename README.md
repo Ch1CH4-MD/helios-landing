@@ -4,6 +4,8 @@
 | Fișier | Ce e |
 |---|---|
 | `marketing.html` | Landingul pentru Digital Marketing (LP-1, „Economia înainte de reclamă”) |
+| `ecommerce.html` | Landing Helios Shop: site de companie, magazin online și integrare 1C |
+| `ecommerce.css` / `ecommerce.js` | Stiluri și interacțiuni izolate pentru landingul e-commerce |
 | `dev.html` | Landingul pentru Development („Development asumat”, pachete €500 / €1 200 / €2 000) |
 | `shared.css` | Sistemul de design preluat de pe ion-roman.vercel.app (neschimbat) |
 | `lp.css` | Componentele noi ale landingului (infografic, derulare orizontală, formular…) |
@@ -25,3 +27,9 @@ Documentele interne (research, conținut, concepte A/B) și restul media sunt ex
 
 ## Variante noi (A/B)
 Fiecare secțiune are `data-block="…"`. O variantă nouă = o copie a fișierului cu alt `lp-variant`, alt titlu și altă ordine a blocurilor.
+
+## Helios Shop
+
+Deschide `ecommerce.html` direct sau servește directorul cu `python3 -m http.server 8080`. Pagina folosește stilurile și interacțiunile comune din `shared.css`, `lp.css` și `lp.js`, plus fișierele `ecommerce.css` și `ecommerce.js` pentru demonstrație. Nu necesită build.
+
+Abonamente lunare: site de companie la 500 MDL, magazin online la 1 000 MDL și magazin cu integrare 1C la 1 500 MDL. Vitrina FORMA și comenzile din panou sunt exemple ilustrative. Fiecare plan pregătește o cerere în WhatsApp cu numele și prețul abonamentului. Activarea conturilor și facturarea nu sunt implementate în această pagină.
