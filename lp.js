@@ -338,6 +338,67 @@
     show(0);
   }
 
+  /* ---------- [10] programarea consultației gratuite (acțiunea principală) ---------- */
+  const book = $('#book');
+  if (book) {
+    // Următoarele 5 zile lucrătoare, de la mâine.
+    const days = $('[data-days]', book);
+    const fmt = new Intl.DateTimeFormat('ro-RO', { weekday: 'short', day: 'numeric', month: 'short' });
+    const d = new Date();
+    for (let n = 0; n < 5;) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() === 0 || d.getDay() === 6) continue;
+      const txt = fmt.format(d).replace(/\./g, '').replace(/^./, (c) => c.toUpperCase());
+      const lbl = document.createElement('label');
+      lbl.innerHTML = '<input type="radio" name="zi"><span></span>';
+      lbl.firstChild.value = txt; lbl.lastChild.textContent = txt;
+      days.append(lbl);
+      n += 1;
+    }
+    const send = $('[type=submit]', book);
+    if (!LEAD_ENDPOINT) $('.book-note', book).hidden = false;
+    let started = false;
+    book.addEventListener('change', (e) => {
+      e.target.closest('.chips')?.classList.remove('err');
+      if (!started) { started = true; track('booking_start'); }
+    });
+    book.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      for (const g of $$('.chips[data-required]', book)) {
+        if (!$('input:checked', g)) { g.classList.add('err'); g.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      }
+      for (const el of $$('input[required]:not([type=radio])', book)) { if (!el.reportValidity()) return; }
+      book.elements.varianta.value = variant;
+      Object.entries(attr).forEach(([k, v]) => { if (book.elements[k]) book.elements[k].value = v; });
+      book.elements.video_procent.value = store.get('video_pct') || 0;
+      const data = Object.fromEntries(new FormData(book));
+      track('booking_submit', { zi: data.zi, ora: data.ora, confirmare: data.confirmare });
+
+      if (LEAD_ENDPOINT) {
+        send.disabled = true; send.textContent = 'Se trimite…';
+        try {
+          const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+          if (!r.ok) throw new Error(r.status);
+        } catch {
+          send.disabled = false; send.textContent = 'Programează consultația';
+          $('.book-note', book).hidden = false;
+          $('.book-note', book).textContent = 'Nu s-a putut trimite. Încearcă din nou sau scrie-ne pe Telegram.';
+          return;
+        }
+      } else {
+        const msg = [
+          'Bună ziua! Vreau să programez o consultație gratuită de 30 de minute, online.',
+          `Ziua: ${data.zi}`, `Ora: ${data.ora}`, `Nume: ${data.nume}`, `Telefon: ${data.telefon}`,
+          data.site ? `Site: ${data.site}` : '', `Confirmare pe: ${data.confirmare}`,
+        ].filter(Boolean).join('\n');
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      }
+      $('fieldset', book).hidden = true;
+      $('.apply-nav', book).hidden = true;
+      $('.apply-done', book).hidden = false;
+    });
+  }
+
   /* ---------- click-uri și adâncimea derulării ---------- */
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a'); if (!a) return;
