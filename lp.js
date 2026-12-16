@@ -29,12 +29,15 @@
 
   /* ---------- header, meniu mobil, bară mobilă ---------- */
   const hdr = $('#hdr'), hero = $('.hero'), mbar = $('.lp-mbar');
+  let heroOut = false, finalIn = false;
+  const syncBar = () => mbar?.classList.toggle('show', heroOut && !finalIn);
   new IntersectionObserver(([e]) => {
-    hdr.classList.toggle('show', !e.isIntersecting);
-    mbar?.classList.toggle('show', !e.isIntersecting);
+    heroOut = !e.isIntersecting;
+    hdr.classList.toggle('show', heroOut);
+    syncBar();
   }).observe(hero);
-  const formSection = $('#formular');
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) mbar?.classList.remove('show'); }).observe(formSection);
+  const finalSection = $('#final');
+  if (finalSection) new IntersectionObserver(([e]) => { finalIn = e.isIntersecting; syncBar(); }).observe(finalSection);
   const mnav = $('.mnav');
   const menu = (open) => { mnav.hidden = !open; document.documentElement.style.overflow = open ? 'hidden' : ''; };
   $$('.burger').forEach((b) => b.addEventListener('click', () => menu(true)));
@@ -179,7 +182,7 @@
     };
     const size = () => {
       if (isStatic) { hs.classList.add('static'); hs.style.height = ''; return; }
-      maxX = Math.max(0, trackEl.scrollWidth - trackEl.parentElement.clientWidth);
+      maxX = Math.max(0, trackEl.scrollWidth - trackEl.clientWidth);
       hs.style.height = `${innerHeight + maxX}px`;
       paint();
     };
@@ -233,14 +236,118 @@
     });
   }
 
-  /* ---------- [10] formularul în pași ---------- */
+  /* ---------- ferestre: consultația și formularul se deschid peste pagină ---------- */
+  // Orice link spre #consultatie sau #formular deschide fereastra în loc să deruleze pagina.
+  // Merge și din reclamă: marketing.html#consultatie deschide direct programarea.
+  const pops = $$('dialog.pop');
+  const toTop = (el) => {
+    const body = el.closest('.pop-body');
+    if (body) body.scrollTo({ top: 0, behavior: 'smooth' }); else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const openPop = (id) => {
+    const d = document.getElementById(id);
+    if (!d?.showModal || d.open) return;
+    pops.forEach((p) => { if (p.open) p.close(); });
+    d.showModal();
+    document.documentElement.classList.add('pop-open');
+    $('.pop-body', d).scrollTop = 0;
+    track('popup_open', { popup: id });
+  };
+  pops.forEach((d) => {
+    $('.pop-x', d).addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); // click pe fundal
+    d.addEventListener('close', () => {
+      if (!pops.some((p) => p.open)) document.documentElement.classList.remove('pop-open');
+      if (location.hash === `#${d.id}`) history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href="#consultatie"], a[href="#formular"]');
+    if (!a || !pops.length) return;
+    e.preventDefault();
+    openPop(a.getAttribute('href').slice(1));
+  });
+  const fromHash = () => { if (/^#(consultatie|formular)$/.test(location.hash)) openPop(location.hash.slice(1)); };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+
+  // După trimitere: pagina de mulțumire, dacă formularul o are în data-thanks (marketing.html);
+  // altfel (dev.html) se arată mesajul .apply-done din formular, ca înainte.
+  // Hash-ul ferestrei iese din istoric, ca „Înapoi” să nu redeschidă formularul completat.
+  const thanks = (f, info) => {
+    if (!f.dataset.thanks) return false;
+    store.set('ty', { ...info, variant });
+    history.replaceState(null, '', location.pathname + location.search);
+    location.href = f.dataset.thanks;
+    return true;
+  };
+  // Întors cu „Înapoi” din pagina de mulțumire (pagina vine din cache): formularele trimise se golesc.
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    $$('dialog.pop').forEach((d) => { if (d.open) d.close(); });
+    $$('form[data-sent]').forEach((f) => { delete f.dataset.sent; f.reset(); $$('button', f).forEach((btn) => { btn.disabled = false; }); });
+  });
+  // Sursa traficului, pe scurt, pentru mesaj (până există LEAD_ENDPOINT, singurul loc unde ajunge la noi).
+  const source = () => {
+    const parts = [attr.utm_source, attr.utm_medium, attr.utm_campaign, attr.utm_content].filter(Boolean);
+    if (attr.fbclid) parts.push('fbclid');
+    return parts.length ? `Sursa: ${parts.join(' / ')}` : '';
+  };
+  // Câmpuri text: nu acceptăm doar spații; telefonul are cel puțin 8 cifre.
+  const fieldsOk = (scope) => {
+    for (const el of $$('input[required]:not([type=radio]):not([type=checkbox]), textarea[required]', scope)) {
+      let msg = '';
+      if (!el.value.trim()) msg = 'Completează acest câmp.';
+      else if (el.type === 'tel' && el.value.replace(/\D/g, '').length < 8) msg = 'Scrie un număr de telefon, de exemplu +373 67 000 000.';
+      el.setCustomValidity(msg);
+      if (!el.reportValidity()) { el.addEventListener('input', () => el.setCustomValidity(''), { once: true }); return false; }
+    }
+    return true;
+  };
+  // Chestionar cu reacții (ambele formulare): după un răspuns, o frază scurtă despre cum lucrăm.
+  // Textul vine din data-say al variantei, altfel din data-say al grupului; data-warn = sub pragul de buget (data-say-warn).
+  const withReactions = (f) => {
+    $$('.chips', f).forEach((g) => {
+      if (!g.dataset.say && !$('[data-say]', g)) return;
+      const say = document.createElement('p');
+      say.className = 'say'; say.hidden = true; say.setAttribute('aria-live', 'polite');
+      g.after(say);
+    });
+    f.addEventListener('change', (e) => {
+      const g = e.target.closest('.chips');
+      if (!g) return;
+      g.classList.remove('err');
+      track('form_answer', { form: f.id, question: g.dataset.name, answer: e.target.value });
+      const say = g.nextElementSibling;
+      if (!say?.classList.contains('say')) return;
+      const opt = e.target.closest('label');
+      const warn = opt.hasAttribute('data-warn');
+      const text = opt.dataset.say || (warn ? g.dataset.sayWarn : g.dataset.say);
+      say.hidden = !text;
+      if (!text) return;
+      say.classList.toggle('warn', warn);
+      say.innerHTML = '<b>Helios</b><span></span>';
+      say.lastChild.textContent = text.replace(/&nbsp;/g, ' ');
+      say.classList.remove('in'); void say.offsetWidth; say.classList.add('in');
+    });
+    f.addEventListener('reset', () => $$('.say', f).forEach((x) => { x.hidden = true; }));
+  };
+  // Sărbătorile legale din Moldova (zile fără consultații). Paștele ortodox se calculează.
+  const holidays = (y) => {
+    const a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7;
+    const easter = new Date(y, Math.floor((d + e + 114) / 31) - 1, ((d + e + 114) % 31) + 1 + 13); // iulian → gregorian
+    const shift = (n) => { const x = new Date(easter); x.setDate(x.getDate() + n); return `${x.getMonth() + 1}-${x.getDate()}`; };
+    return new Set(['1-1', '1-7', '1-8', '3-8', '5-1', '5-9', '6-1', '8-27', '8-31', '12-25', shift(1), shift(8)]);
+  };
+
+  /* ---------- formularul în pași ---------- */
   const form = $('#apply');
   if (form) {
     const steps = $$('.step', form);
     const back = $('[data-back]', form), next = $('[data-next]', form), submit = $('[data-submit]', form);
     const label = $('#apply-step-label'), fill = $('#apply-bar'), names = $$('.apply-progress li', form);
     let cur = 0, started = false;
-    if (!LEAD_ENDPOINT) submit.textContent = 'Trimite răspunsurile pe WhatsApp';
+    if (!LEAD_ENDPOINT) submit.textContent = 'Trimite pe WhatsApp';
 
     const show = (i) => {
       cur = i;
@@ -253,9 +360,7 @@
       names.forEach((n, j) => n.classList.toggle('on', j <= i));
     };
     const valid = (step) => {
-      for (const el of $$('input[required]:not([type=radio]), textarea[required]', step)) {
-        if (!el.reportValidity()) return false;
-      }
+      if (!fieldsOk(step)) return false;
       for (const g of $$('.chips[data-required]', step)) {
         if (!$('input:checked', g)) {
           g.classList.add('err');
@@ -265,17 +370,14 @@
       }
       return true;
     };
-    form.addEventListener('change', (e) => {
-      e.target.closest('.chips')?.classList.remove('err');
-      const nudge = $('.video-nudge', form);
-      if (e.target.name === 'video' && nudge) nudge.hidden = e.target.value !== 'Nu încă';
-      if (!started) { started = true; track('form_start'); }
-    });
+    withReactions(form);
+    form.addEventListener('change', () => { if (!started) { started = true; track('form_start'); } });
+    form.addEventListener('reset', () => show(0));
     next.addEventListener('click', () => {
       if (!valid(steps[cur])) return;
       track('form_step', { step: cur + 1 });
       show(cur + 1);
-      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toTop(form);
     });
     back.addEventListener('click', () => show(cur - 1));
 
@@ -293,6 +395,7 @@
           if (picked.length) lines.push(`${q.firstChild.textContent.trim()}: ${picked.join(', ')}`);
         });
       });
+      if (source()) lines.push(source());
       return lines.join('\n');
     };
 
@@ -306,15 +409,19 @@
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!valid(steps[cur]) || !$('[name=acord]', form).reportValidity()) return;
+      if (cur < steps.length - 1) { next.click(); return; } // Enter într-un câmp = „Mai departe”
+      if (form.dataset.sent || !valid(steps[cur]) || !$('[name=acord]', form).reportValidity()) return;
+      form.dataset.sent = '1'; submit.disabled = true;
       form.elements.varianta.value = variant;
       Object.entries(attr).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
       form.elements.video_procent.value = store.get('video_pct') || 0;
       const data = {};
       new FormData(form).forEach((v, k) => { data[k] = data[k] ? `${data[k]}, ${v}` : v; });
       // Calificare: ajunge în Meta prin GTM (Pixel + Conversions API) ca parametri ai lead-ului.
-      const QUALIFY = ['marja', 'vanzari', 'buget', 'video', 'start', 'pachet', 'proiect', 'termen'];
-      track('lead_submit', Object.fromEntries(QUALIFY.filter((k) => data[k]).map((k) => [k, data[k]])));
+      const QUALIFY = ['marja', 'vanzari', 'buget', 'start', 'pachet', 'proiect', 'termen'];
+      const subPrag = !!$('[name=buget]:checked', form)?.closest('[data-warn]');
+      track('lead_submit', { ...Object.fromEntries(QUALIFY.filter((k) => data[k]).map((k) => [k, data[k]])), sub_prag: subPrag });
+      const msg = summary();
 
       if (LEAD_ENDPOINT) {
         submit.disabled = true; submit.textContent = 'Se trimite…';
@@ -322,14 +429,15 @@
           const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
           if (!r.ok) throw new Error(r.status);
         } catch {
-          submit.disabled = false; submit.textContent = 'Trimite răspunsurile';
+          delete form.dataset.sent; submit.disabled = false; submit.textContent = 'Trimite răspunsurile';
           label.textContent = 'Nu s-a putut trimite. Încearcă din nou sau scrie-ne pe WhatsApp.';
           return;
         }
       } else {
-        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(summary())}`, '_blank', 'noopener');
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       }
-      steps.forEach((s) => { s.hidden = true; });
+      if (thanks(form, { form: 'proiect', nume: data.nume, contact: data.contact, sub_prag: subPrag, wa: LEAD_ENDPOINT ? '' : msg })) return;
+      steps.forEach((x) => { x.hidden = true; });
       $('.apply-nav', form).hidden = true;
       $('.apply-progress', form).hidden = true;
       label.hidden = true;
@@ -338,64 +446,66 @@
     show(0);
   }
 
-  /* ---------- [10] programarea consultației gratuite (acțiunea principală) ---------- */
+  /* ---------- programarea consultației gratuite (acțiunea principală) ---------- */
   const book = $('#book');
   if (book) {
-    // Următoarele 5 zile lucrătoare, de la mâine.
+    // Următoarele 5 zile lucrătoare, de la mâine (fără weekend și sărbători legale).
     const days = $('[data-days]', book);
     const fmt = new Intl.DateTimeFormat('ro-RO', { weekday: 'short', day: 'numeric', month: 'short' });
     const d = new Date();
-    for (let n = 0; n < 5;) {
+    for (let n = 0, guard = 0; n < 5 && guard < 30; guard += 1) {
       d.setDate(d.getDate() + 1);
-      if (d.getDay() === 0 || d.getDay() === 6) continue;
+      if (d.getDay() === 0 || d.getDay() === 6 || holidays(d.getFullYear()).has(`${d.getMonth() + 1}-${d.getDate()}`)) continue;
       const txt = fmt.format(d).replace(/\./g, '').replace(/^./, (c) => c.toUpperCase());
       const lbl = document.createElement('label');
       lbl.innerHTML = '<input type="radio" name="zi"><span></span>';
-      lbl.firstChild.value = txt; lbl.lastChild.textContent = txt;
+      lbl.firstChild.value = txt; lbl.firstChild.dataset.iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      lbl.lastChild.textContent = txt;
       days.append(lbl);
       n += 1;
     }
     const send = $('[type=submit]', book);
     if (!LEAD_ENDPOINT) $('.book-note', book).hidden = false;
+    withReactions(book);
     let started = false;
-    book.addEventListener('change', (e) => {
-      e.target.closest('.chips')?.classList.remove('err');
-      if (!started) { started = true; track('booking_start'); }
-    });
+    book.addEventListener('change', () => { if (!started) { started = true; track('booking_start'); } });
     book.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (book.dataset.sent) return;
       for (const g of $$('.chips[data-required]', book)) {
         if (!$('input:checked', g)) { g.classList.add('err'); g.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       }
-      for (const el of $$('input[required]:not([type=radio])', book)) { if (!el.reportValidity()) return; }
+      if (!fieldsOk(book) || !book.elements.acord.reportValidity()) return;
+      book.dataset.sent = '1'; send.disabled = true;
       book.elements.varianta.value = variant;
       Object.entries(attr).forEach(([k, v]) => { if (book.elements[k]) book.elements[k].value = v; });
       book.elements.video_procent.value = store.get('video_pct') || 0;
       const data = Object.fromEntries(new FormData(book));
-      track('booking_submit', { zi: data.zi, ora: data.ora, confirmare: data.confirmare });
+      data.zi_iso = $('[name=zi]:checked', book)?.dataset.iso || '';
+      const subPrag = !!$('[name=buget]:checked', book)?.closest('[data-warn]');
+      track('booking_submit', { zi: data.zi_iso, ora: data.ora, buget: data.buget, sub_prag: subPrag });
+      let msg = '';
 
       if (LEAD_ENDPOINT) {
-        send.disabled = true; send.textContent = 'Se trimite…';
+        send.textContent = 'Se trimite…';
         try {
           const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
           if (!r.ok) throw new Error(r.status);
         } catch {
-          send.disabled = false; send.textContent = 'Programează consultația';
+          delete book.dataset.sent; send.disabled = false; send.textContent = 'Programează consultația';
           $('.book-note', book).hidden = false;
           $('.book-note', book).textContent = 'Nu s-a putut trimite. Încearcă din nou sau scrie-ne pe Telegram.';
           return;
         }
       } else {
-        const msg = [
+        msg = [
           'Bună ziua! Vreau să programez o consultație gratuită de 30 de minute, online.',
-          `Ziua: ${data.zi}`, `Ora: ${data.ora}`, `Nume: ${data.nume}`, `Telefon: ${data.telefon}`,
-          data.site ? `Site: ${data.site}` : '', `Confirmare pe: ${data.confirmare}`,
+          `Ziua: ${data.zi}`, `Ora: ${data.ora}`, `Nume: ${data.nume.trim()}`, `Telefon: ${data.telefon.trim()}`,
+          data.site?.trim() ? `Site: ${data.site.trim()}` : '', `Buget de reclamă pe lună: ${data.buget}`, source(),
         ].filter(Boolean).join('\n');
         window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       }
-      $('fieldset', book).hidden = true;
-      $('.apply-nav', book).hidden = true;
-      $('.apply-done', book).hidden = false;
+      thanks(book, { form: 'consultatie', nume: data.nume, zi: data.zi, ora: data.ora, sub_prag: subPrag, wa: msg });
     });
   }
 

@@ -479,7 +479,7 @@ a.kpi { text-decoration: none; color: inherit; }
   .ksa-table td:first-child b { font-size: 1.05rem; }
 }
 
-/* ---------- [10] consultație gratuită (acțiunea principală) ---------- */
+/* ---------- consultație gratuită (acțiunea principală) ---------- */
 .hero .warp-copy .acts .hero-tg { align-self: center; padding: 0 10px; color: #111; }
 .book-get { margin: 28px 0 0; }
 .book-get li { color: #d4d4d8; }
@@ -488,9 +488,227 @@ a.kpi { text-decoration: none; color: inherit; }
 .book-form .apply-nav { align-items: center; }
 .book-form .apply-nav .btn { margin-left: auto; }
 .book-note { margin: 0; font-size: 13px; color: #71717a; max-width: 22rem; }
-#formular { border-top: 1px solid #27272a; }
 .apply-back { margin-top: 28px; color: #fff; }
 @media (max-width: 560px) {
   .book-form .apply-nav { flex-direction: column; align-items: stretch; }
   .book-form .apply-nav .btn { margin-left: 0; width: 100%; }
 }
+
+/* ---------- [04] consultația: ce se întâmplă în 30 de minute (în locul videoului) ---------- */
+.call-in { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 88px); align-items: start; }
+.call-head { position: sticky; top: 104px; }
+.call-head h2 { margin-bottom: 18px; }
+.call-prep { margin-top: 32px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.call-prep .mono { display: block; margin-bottom: 14px; color: var(--muted); }
+.call-prep .dash li::before { background: var(--sun); }
+.call-acts { display: flex; flex-direction: column; align-items: stretch; gap: 16px; margin-top: 32px; }
+.call-acts .btn { justify-content: center; }
+.call-acts .more { align-self: center; }
+.call-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.call-steps li { position: relative; display: grid; grid-template-columns: 7.5rem 1fr; gap: 24px; padding: 28px 0 28px 28px; border-top: 1px solid var(--line); }
+.call-steps li:last-child { border-bottom: 1px solid var(--line); }
+.call-steps li::before { content: ''; position: absolute; left: 0; top: 36px; width: 9px; height: 9px; border-radius: 50%; background: #d4d4d8; }
+.call-steps li.hot::before { background: var(--sun); }
+.call-steps .t { font: 400 11px/1.9 var(--mono); letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+.call-steps li.hot .t { color: var(--sun); }
+.call-steps h3 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); letter-spacing: -.02em; margin-bottom: 8px; }
+.call-steps p { margin: 0; color: var(--muted); line-height: 1.55; }
+@media (max-width: 900px) {
+  .call-in { grid-template-columns: 1fr; }
+  .call-head { position: static; }
+}
+@media (max-width: 560px) {
+  .call-steps li { grid-template-columns: 1fr; gap: 6px; padding: 22px 0 22px 24px; }
+  .call-steps li::before { top: 28px; }
+  .call-acts .btn { width: 100%; justify-content: center; }
+}
+
+/* ---------- [10] blocul final ---------- */
+.lp-final .eyebrow { color: #a3a3a3; display: flex; }
+.lp-final .eyebrow::after { background: #3f3f46; }
+.lp-final .cta-actions { align-items: center; }
+.lp-final .qc { color: #fff; padding: 0 8px; }
+@media (max-width: 560px) { .lp-final .cta-actions .btn { width: 100%; justify-content: center; } }
+
+/* ---------- ferestre: consultația și formularul în 5 pași ---------- */
+html.pop-open { overflow: hidden; }
+.pop { width: min(1180px, calc(100vw - 32px)); max-width: none; height: auto; max-height: calc(100dvh - 32px); padding: 0; border: 1px solid #27272a; border-radius: 24px; background: var(--night); color: #fff; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.5); }
+.pop[open] { display: flex; flex-direction: column; animation: pop-in .45s var(--ease); }
+.pop::backdrop { background: rgba(10,10,10,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pop-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.pop .cta { padding: clamp(48px, 6vw, 72px) 0 clamp(32px, 4vw, 56px); border: 0; }
+.pop .apply-head { top: 0; }
+.pop-x { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #3f3f46; background: #111113; color: #fff; cursor: pointer; transition: background .3s, color .3s; }
+.pop-x:hover { background: #fff; color: #111; }
+.pop-x .ic { width: 18px; height: 18px; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 767px) {
+  .pop { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .pop .cta { padding-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .pop[open] { animation: none; } }
+
+/* ---------- formularul „Despre proiectul tău”: fereastră mai mică, chestionar cu reacții ---------- */
+.pop-sm { width: min(780px, calc(100vw - 32px)); }
+.pop-sm .apply-in { grid-template-columns: 1fr; gap: 28px; }
+.pop-sm .apply-head { position: static; max-width: 36rem; }
+.pop-sm .apply-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.pop-sm .apply-head .lead { margin-top: 12px; font-size: 16px; }
+.pop-sm .apply-form { padding: clamp(20px, 3vw, 32px); }
+.apply-foot { display: grid; gap: 20px; }
+.apply-foot .apply-back { margin: 0; }
+.apply-foot .apply-direct { margin-top: 0; }
+.apply-form .q .why { display: block; margin-top: 6px; font: 400 13px/1.45 var(--font); letter-spacing: 0; text-transform: none; color: #71717a; }
+.apply-form .say { position: relative; margin: 4px 0 0; padding: 12px 14px 12px 16px; border-left: 2px solid var(--sun); border-radius: 0 12px 12px 0; background: rgba(239,106,31,.08); color: #e4e4e7; font-size: 14px; line-height: 1.5; }
+.apply-form .say b { display: block; margin-bottom: 4px; font: 400 10px/1.2 var(--mono); letter-spacing: .15em; text-transform: uppercase; color: var(--sun); }
+.apply-form .say.warn { border-left-color: #eab308; background: rgba(234,179,8,.08); }
+.apply-form .say.warn b { color: #eab308; }
+.apply-form .say.in { animation: say-in .5s var(--ease); }
+@keyframes say-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .apply-form .say.in { animation: none; } }
+@media (max-width: 767px) { .pop-sm { width: 100vw; } }
+
+/* ---------- paginile de mulțumire (multumim-consultatie.html, multumim-proiect.html) ---------- */
+body.ty { min-height: 100vh; display: flex; flex-direction: column; background: var(--night); color: #fff; }
+.ty .wrap { width: 100%; }
+.ty-top { border-bottom: 1px solid var(--night-line); }
+.ty-top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+.ty .logo { color: #fff; }
+.ty-contacts { display: flex; gap: 18px; }
+.ty .qc { color: #fff; }
+.ty-main { flex: 1; padding: clamp(48px, 8vw, 112px) 0; }
+.ty-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+.ty .eyebrow { color: var(--sun); display: flex; }
+.ty .eyebrow::after { background: #3f3f46; }
+.ty h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 500; margin: 0; }
+.ty h1 [data-hello] { color: #a1a1aa; }
+.ty .lead { margin-top: 22px; color: #a3a3a3; max-width: 32rem; }
+.ty-ticket { display: grid; grid-template-columns: 1fr 1fr; margin: 36px 0 0; border: 1px solid #27272a; border-radius: 16px; overflow: hidden; }
+.ty-ticket div { padding: 18px 20px; border-bottom: 1px solid #27272a; }
+.ty-ticket div:nth-child(odd) { border-right: 1px solid #27272a; }
+.ty-ticket div:nth-last-child(-n+2) { border-bottom: 0; }
+.ty-ticket dt { font: 400 10px/1.3 var(--mono); letter-spacing: .15em; text-transform: uppercase; color: #71717a; margin-bottom: 8px; }
+.ty-ticket dd { margin: 0; font-size: 1.15rem; font-weight: 500; }
+.ty-low { margin-top: 32px; padding: 16px 18px; border-left: 2px solid #eab308; border-radius: 0 12px 12px 0; background: rgba(234,179,8,.08); }
+.ty-low b { display: block; margin-bottom: 6px; font: 400 10px/1.2 var(--mono); letter-spacing: .15em; text-transform: uppercase; color: #eab308; }
+.ty-low p { margin: 0; color: #e4e4e7; font-size: 15px; line-height: 1.55; }
+.ty-next > .mono { display: block; margin-bottom: 12px; color: #a3a3a3; }
+.ty-steps { list-style: none; margin: 0; padding: 0; }
+.ty-steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 16px; padding: 22px 0; border-top: 1px solid #27272a; }
+.ty-steps .n { font: 400 11px/2.2 var(--mono); letter-spacing: .15em; color: var(--sun); }
+.ty-steps h3 { color: #fff; font-size: 1.25rem; letter-spacing: -.02em; margin-bottom: 6px; }
+.ty-steps p { margin: 0; color: #a1a1aa; line-height: 1.55; }
+.ty-steps p b { color: #fff; font-weight: 500; }
+.ty-steps .btn { margin-top: 16px; }
+.ty .btn-primary { background: var(--sun); border-color: var(--sun); color: #fff; }
+.ty .btn-primary::before { background: #fff; }
+.ty .btn-primary:hover { color: #111; }
+.ty .btn-ghost { color: #fff; border-color: #404040; }
+.ty .btn-ghost:hover { background: #fff; color: #111; border-color: #fff; }
+.ty-box { margin-top: 28px; padding: 22px 24px; border: 1px solid #27272a; border-radius: 16px; background: #111113; }
+.ty-box .mono { display: block; margin-bottom: 12px; color: #a3a3a3; }
+.ty-box .dash li { color: #d4d4d8; }
+.ty-box .dash li::before { background: var(--sun); }
+.ty-box p { margin: 0 0 18px; color: #a1a1aa; }
+.ty-foot { border-top: 1px solid var(--night-line); }
+.ty-foot-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 24px; }
+.ty-foot .more { color: #fff; }
+.ty-foot .mono { color: #52525b; }
+@media (max-width: 900px) { .ty-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .ty-contacts .qc span { display: none; }
+  .ty-steps .btn { width: 100%; justify-content: center; }
+  .ty-ticket dd { font-size: 1rem; }
+}
+
+/* ---------- corecturi după testare (2026-12-15) ---------- */
+/* formularul în 4 pași nu mai iese din ecran pe telefon; butoanele se pot rupe pe două rânduri */
+.pop-sm .apply-in { grid-template-columns: minmax(0, 1fr); }
+.apply-nav { flex-wrap: wrap; }
+@media (max-width: 560px) { .apply-nav .btn { white-space: normal; text-align: center; } }
+/* butonul „Programează consultația” nu se mai taie lângă notă */
+.book-form .apply-nav .btn { flex: none; }
+.book-note { flex: 1 1 14rem; min-width: 0; }
+/* eroarea la variante nu mai mișcă butoanele */
+.chips.err { padding: 0; box-shadow: none; outline: 1.5px solid var(--loss); outline-offset: 6px; }
+
+/* ---------- cine ține consultația ---------- */
+.who { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
+.who img { width: 72px; height: 72px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 18%; }
+.who div { display: grid; gap: 2px; }
+.who .mono { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--sun); margin-bottom: 4px; }
+.who b { font-size: 1.05rem; font-weight: 500; }
+.who span:not(.mono) { font-size: 14px; color: #a1a1aa; }
+.who small { margin-top: 4px; font-size: 13px; color: #a1a1aa; }
+.apply .who b { color: #fff; }
+.who.lg { align-items: flex-end; gap: 24px; margin-top: 32px; }
+.who.lg img { width: 150px; height: 188px; border-radius: 16px; object-position: 50% 30%; }
+.who.lg span:not(.mono), .who.lg small { color: var(--muted); }
+.who.lg b { font-size: 1.3rem; color: var(--text); }
+@media (max-width: 560px) { .who.lg { align-items: flex-start; gap: 18px; } .who.lg img { width: 112px; height: 140px; } }
+
+/* ---------- programarea pe mobil: întâi formularul, alternativele la final, butonul mereu vizibil ---------- */
+.book .apply-in > .book-alt { grid-column: 1; margin-top: 0; }
+@media (max-width: 900px) {
+  .book .apply-in > .book-alt { grid-column: auto; }
+}
+@media (max-width: 767px) {
+  .pop .apply-head h2 { font-size: 1.7rem; line-height: 1.12; }
+  .pop .apply-head .lead { margin-top: 10px; font-size: 15px; }
+  .pop .book-get { margin-top: 14px; gap: 6px; }
+  .pop .book-get li { font-size: 14px; line-height: 1.45; }
+  .pop .who { margin-top: 18px; }
+  .pop .who img { width: 56px; height: 56px; }
+  .book .apply-in { gap: 20px; }
+  .book-form { padding: 20px 16px 0; }
+  /* zilele: un singur rând care se derulează; orele: 2 × 2 */
+  .book-form .chips.days { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .book-form .chips.days::-webkit-scrollbar { display: none; }
+  .book-form .chips.days label { flex: none; scroll-snap-align: start; }
+  .book-form .chips.slots { display: grid; grid-template-columns: 1fr 1fr; }
+  .book-form .chips.slots span { width: 100%; justify-content: center; }
+  /* butonul de trimitere rămâne lipit jos în fereastră */
+  .book-form .apply-nav { position: sticky; bottom: 0; z-index: 2; margin: 20px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #111113; border-top: 1px solid #27272a; flex-direction: column; align-items: stretch; gap: 8px; }
+  .book-form .apply-nav .btn { width: 100%; justify-content: center; margin-left: 0; }
+  .book-note { font-size: 12px; text-align: center; max-width: none; flex: none; }
+}
+
+/* ---------- subsol: link-uri legale ---------- */
+.linkish { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.legal a { color: inherit; }
+
+/* ---------- banner cookie ---------- */
+.cookie { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 80; max-width: 560px; margin-left: auto; padding: 20px; border: 1px solid #27272a; border-radius: 18px; background: #0a0a0a; color: #e4e4e7; box-shadow: 0 30px 80px rgba(0,0,0,.35); font-size: 14px; line-height: 1.5; animation: say-in .5s var(--ease); }
+.cookie p { margin: 0; }
+.cookie b { color: #fff; font-weight: 500; }
+.cookie a { color: #fff; }
+.cookie-opts { display: grid; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #27272a; }
+.cookie-opts label { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #a1a1aa; }
+.cookie-opts input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--sun); flex: none; }
+.cookie-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.cookie .btn { padding: 11px 18px; font-size: 14px; }
+.cookie .btn-primary { background: #fff; color: #111; border-color: #fff; }
+.cookie .btn-primary::before { background: var(--sun); }
+.cookie .btn-ghost { color: #fff; border-color: #3f3f46; }
+.cookie .btn-ghost:hover { background: #fff; color: #111; }
+.cookie-more { padding: 0 6px; border: 0; background: none; color: #a1a1aa; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 560px) { .cookie { left: 8px; right: 8px; bottom: 8px; padding: 16px; } .cookie .btn { flex: 1 1 auto; justify-content: center; } }
+
+/* ---------- politica de confidențialitate ---------- */
+.legal-page main { padding: clamp(40px, 7vw, 96px) 0; }
+.legal-page .doc { max-width: 46rem; }
+.legal-page .doc h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 500; margin: 0 0 12px; }
+.legal-page .doc h2 { font-size: 1.35rem; letter-spacing: -.02em; margin: 40px 0 10px; }
+.legal-page .doc p, .legal-page .doc li { color: #3f3f46; line-height: 1.65; }
+.legal-page .doc ul { padding-left: 20px; }
+.legal-page .doc table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+.legal-page .doc th, .legal-page .doc td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.legal-page .doc th { font: 400 10px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.legal-page .lp-top { border-bottom: 1px solid var(--line); }
+.legal-page .lp-top .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; }
+.legal-page .meta { font: 400 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- pagina de mulțumire: cine sună ---------- */
+.ty .who { margin-top: 28px; }
+.ty .who b { color: #fff; }
+.ty-foot .mono a, .ty-foot .linkish { color: inherit; }

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Am primit răspunsurile · Helios Systems</title>
+<meta name="lp-variant" content="lp1-marketing-economia">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="shared.css?v=2026-12-09">
+<link rel="stylesheet" href="lp.css?v=2026-12-15-3">
+<!-- TODO înainte de lansare: Meta Pixel + GTM. Pe această pagină se trimite conversia: Lead (formularul despre proiect). -->
+</head>
+<body class="ty" data-form="proiect">
+
+<header class="ty-top">
+  <div class="wrap ty-top-in">
+    <a class="logo" href="marketing.html">HELIOS</a>
+    <div class="ty-contacts">
+      <a class="qc" href="https://wa.me/37367495211" target="_blank" rel="noopener" data-track="click_whatsapp" data-loc="multumim"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp</span></a>
+      <a class="qc" href="https://t.me/+37367495211" target="_blank" rel="noopener" data-track="click_telegram" data-loc="multumim"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5 2.8 9.7c-1 .4-1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3-14.6c.3-1.2-.4-1.8-1.1-1.5z"/><path d="m7.5 12.6 10.8-6.8"/></svg><span>Telegram</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="ty-main">
+  <div class="wrap ty-grid">
+    <div class="ty-head">
+      <div class="eyebrow">Răspunsuri trimise</div>
+      <h1><span data-hello>Mulțumim!</span><br>Am primit răspunsurile.</h1>
+      <p class="lead">Le citim cu atenție și revenim cu o soluție pentru magazinul tău. Nu un șablon, ci ceva construit pe cifrele tale.</p>
+      <div class="ty-low">
+        <b>Despre buget</b>
+        <p>Ai ales un buget sub pragul cu care lucrăm de obicei (1&nbsp;000&nbsp;€ pe lună). Îți răspundem oricum: îți spunem sincer ce poți face singur până crește bugetul.</p>
+      </div>
+    </div>
+
+    <div class="ty-next">
+      <span class="mono">Ce urmează</span>
+      <ol class="ty-steps">
+        <li data-wa-step><span class="n">01</span><div><h3>Trimite mesajul din WhatsApp</h3><p>S-a deschis WhatsApp cu cererea completată. Dacă n-ai apăsat încă „Trimite”, fă-o acum, altfel cererea nu ajunge la noi.</p><a class="btn btn-primary" data-wa href="https://wa.me/37367495211" target="_blank" rel="noopener" data-track="click_whatsapp" data-loc="multumim-redeschide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Deschide din nou WhatsApp</a></div></li>
+        <li><span class="n">02</span><div><h3>Analizăm răspunsurile</h3><p>Ne uităm la magazin, la cifre și la ce faci acum în reclamă.</p></div></li>
+        <li><span class="n">03</span><div><h3>Revenim cu o soluție</h3><p>În cel mult 2 zile lucrătoare, pe <b data-fill="contact">canalul ales</b>.</p></div></li>
+      </ol>
+      <div class="ty-box ty-fast">
+        <span class="mono">Vrei să vorbim mai repede?</span>
+        <p>Programează o consultație gratuită de 30 de minute. Ne uităm împreună la cifre, online.</p>
+        <a class="btn btn-ghost" href="marketing.html#consultatie" data-cta="ty-booking">Programează consultația <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="ty-foot">
+  <div class="wrap ty-foot-in">
+    <a class="more" href="marketing.html#caz"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></i>Până atunci, vezi rezultatele noastre</a>
+    <span class="mono">© „HELIOS SYSTEMS” S.R.L. · <a href="politica-de-confidentialitate.html">Confidențialitate</a> · <button type="button" class="linkish" data-cookie-settings>Cookie</button></span>
+  </div>
+</footer>
+
+<script>
+// Pagina de mulțumire: citește cererea din sesiune (pusă de lp.js la trimitere), completează textele, măsoară vizita.
+(() => {
+  const $ = (s) => document.querySelector(s);
+  let ty = {};
+  try { ty = JSON.parse(sessionStorage.getItem('ty')) || {}; } catch { /* mod privat */ }
+  const form = document.body.dataset.form;
+  if (ty.form !== form) ty = {};
+  const first = (ty.nume || '').trim().split(/\s+/)[0];
+  if (first) $('[data-hello]').textContent = `Mulțumim, ${first}!`;
+  document.querySelectorAll('[data-fill]').forEach((el) => {
+    const v = ty[el.dataset.fill];
+    if (v) el.textContent = v; else if (el.dataset.hideEmpty !== undefined) el.closest('[data-row]')?.remove();
+  });
+  if (!ty.zi) $('.ty-ticket')?.remove();
+  const wa = $('[data-wa]');
+  if (ty.wa) wa.href = `https://wa.me/37367495211?text=${encodeURIComponent(ty.wa)}`;
+  else $('[data-wa-step]')?.remove();
+  if (!ty.sub_prag) $('.ty-low')?.remove();
+  window.dataLayer = window.dataLayer || [];
+  const variant = ty.variant || $('meta[name="lp-variant"]')?.content || '';
+  // Se numără o singură dată pe trimitere: nu la reîncărcare și nu la vizită directă.
+  if (ty.form === form && !ty.counted) {
+    window.dataLayer.push({ event: 'thank_you_view', form, variant });
+    try { sessionStorage.setItem('ty', JSON.stringify({ ...ty, counted: true })); } catch { /* mod privat */ }
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a'); if (!a) return;
+    if (a.dataset.track) window.dataLayer.push({ event: a.dataset.track, loc: a.dataset.loc || '', variant });
+    else if (a.dataset.cta) window.dataLayer.push({ event: 'cta_click', cta: a.dataset.cta, variant });
+  });
+})();
+</script>
+<script src="consent.js?v=2026-12-15"></script>
+</body>
+</html>

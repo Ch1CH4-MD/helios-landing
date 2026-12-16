@@ -12,8 +12,10 @@
 <meta property="og:description" content="Marketing digital pentru magazine online, construit în jurul cifrelor tale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="shared.css?v=2026-12-09">
-<link rel="stylesheet" href="lp.css?v=2026-12-15">
+<link rel="stylesheet" href="lp.css?v=2026-12-16-1">
 <!-- TODO înainte de lansare: Meta Pixel + Conversions API, GTM, banner de cookie-uri (vezi README.md) -->
 </head>
 <body id="top">
@@ -24,7 +26,7 @@
     <a class="logo" href="#top">HELIOS</a>
     <nav class="nav" aria-label="Pagină">
       <a href="#diferit">Ce facem diferit</a>
-      <a href="#video">Cum lucrăm</a>
+      <a href="#proces">Cum lucrăm</a>
       <a href="#caz">Rezultate</a>
       <a href="#intrebari">Întrebări</a>
     </nav>
@@ -40,7 +42,7 @@
   <button class="mnav-close" type="button" aria-label="Închide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   <ul>
     <li><a href="#diferit">Ce facem diferit</a></li>
-    <li><a href="#video">Cum lucrăm</a></li>
+    <li><a href="#proces">Cum lucrăm</a></li>
     <li><a href="#caz">Rezultate</a></li>
     <li><a href="#intrebari">Întrebări</a></li>
     <li><a href="#consultatie">Consultație gratuită</a></li>
@@ -59,7 +61,7 @@
       <svg class="ic ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       <ul>
         <li><a href="#diferit">Ce facem diferit</a></li>
-        <li><a href="#video">Cum lucrăm</a></li>
+        <li><a href="#proces">Cum lucrăm</a></li>
         <li><a href="#caz">Rezultate</a></li>
         <li><a href="#consultatie">Consultație</a></li>
       </ul>
@@ -264,28 +266,36 @@
   </div>
 </section>
 
-<!-- [ 04 ] VIDEO -->
-<section class="section vsl" id="video" data-block="video">
-  <div class="wrap vsl-in">
-    <div class="vsl-frame reveal">
-      <!-- Pune aici videoul: <video src="media/helios/cum-lucram.mp4" poster="..." controls playsinline></video> -->
-      <div class="vsl-placeholder">
-        <span class="vsl-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        <b>Cum lucrăm cu partenerii noștri</b>
-        <span class="mono">Videoul este în pregătire</span>
+<!-- [ 04 ] CONSULTAȚIA: ce se întâmplă în 30 de minute (în locul videoului, până e gata) -->
+<section class="section call" id="apel" data-block="apel">
+  <div class="wrap call-in">
+    <div class="call-head reveal">
+      <div class="eyebrow">[ 04 ] Consultația gratuită</div>
+      <h2>Ce se întâmplă în cele 30 de minute.</h2>
+      <p class="lead">Nu e o prezentare de vânzări. Lucrăm pe cifrele magazinului tău: afli cât îți permiți să plătești pentru o vânzare și unde pierzi bani acum, chiar dacă nu ajungem să colaborăm.</p>
+      <div class="who lg">
+        <img src="media/helios-ion-roman.webp" alt="Ion Roman, Helios Systems" width="895" height="1120" loading="lazy">
+        <div><span class="mono">Ține consultația</span><b>Ion Roman</b><span>Marketing și strategie, Helios Systems</span><small>Te sună personal ca să confirme ora. Linkul pentru apel vine prin SMS.</small></div>
+      </div>
+      <div class="call-prep">
+        <span class="mono">Ca să fie util, pregătește</span>
+        <ul class="dash">
+          <li>Linkul la site sau la Instagram</li>
+          <li>Marja și comanda medie, aproximativ</li>
+          <li>Cât cheltui acum pe reclamă, pe lună</li>
+        </ul>
+      </div>
+      <div class="call-acts">
+        <a class="btn btn-primary" href="#consultatie" data-cta="call-booking">Programează consultația gratuită <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="more" href="#formular" data-cta="call-form"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></i>Sau spune-ne despre proiectul tău</a>
       </div>
     </div>
-    <div class="vsl-side reveal" style="--i:2">
-      <div class="eyebrow">[ 04 ] Cum lucrăm</div>
-      <h2>Privește asta înainte să ne scrii.</h2>
-      <p class="lead">Îți explicăm cum lucrăm, cu cine lucrăm și cu cine nu. Te ajută să decizi dacă suntem potriviți pentru afacerea ta.</p>
-      <ul class="dash">
-        <li>Cum analizăm economia unui magazin online</li>
-        <li>Cum arată primele trei luni de colaborare</li>
-        <li>Ce se întâmplă la consultația gratuită</li>
-      </ul>
-      <a class="more" href="#consultatie" data-cta="video-booking"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></i>După video, programează consultația gratuită</a>
-    </div>
+    <ol class="call-steps">
+      <li class="reveal" style="--i:0"><span class="t">0–5 min</span><div><h3>Te cunoaștem</h3><p>Ce vinzi, cui și pe ce canale. Ce ai încercat până acum în reclamă.</p></div></li>
+      <li class="reveal" style="--i:1"><span class="t">5–15 min</span><div><h3>Cifrele magazinului</h3><p>Marja, comanda medie, sezonul și bugetul de acum. Ajung intervalele, nu cifrele exacte.</p></div></li>
+      <li class="reveal" style="--i:2"><span class="t">15–25 min</span><div><h3>Unde se pierd bani</h3><p>Ne uităm împreună la reclamă și la site și îți arătăm unde pleacă cumpărătorii fără să cumpere.</p></div></li>
+      <li class="reveal hot" style="--i:3"><span class="t">25–30 min</span><div><h3>Ce urmează</h3><p>Cât îți poți permite să plătești pentru o vânzare și dacă suntem potriviți. Dacă nu, îți spunem direct.</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -306,7 +316,7 @@
         </dl>
       </div>
       <div class="intl-media reveal" style="--i:2">
-        <img src="media/seomoft/sm-malath2.webp" alt="Raportul anual Malath 2023, realizat de echipa noastră" loading="lazy">
+        <img src="media/seomoft/sm-malath2.webp" srcset="media/seomoft/sm-malath2-1000.webp 1000w, media/seomoft/sm-malath2.webp 1672w" sizes="(max-width: 900px) 92vw, 45vw" alt="Raportul anual Malath 2023, realizat de echipa noastră" loading="lazy">
         <span class="tag">malath.com.sa</span>
       </div>
     </div>
@@ -479,7 +489,7 @@
           <li>Ai un magazin online care vinde deja</li>
           <li>Știi aproximativ marja și comanda medie</li>
           <li>Vrei să crești, nu doar să „fii pe Instagram”</li>
-          <li>Ești gata să investești în reclamă și în site</li>
+          <li>Poți investi în reclamă de la 1&nbsp;000&nbsp;€ pe lună (cam 20&nbsp;000 de lei)</li>
         </ul>
       </div>
       <div class="fit-col no reveal" style="--i:2">
@@ -523,6 +533,7 @@
     </div>
     <div class="faq reveal">
       <details open><summary>Cât costă?</summary><p>Depinde de magazin: câte produse ai, pe ce canale vinzi, ce trebuie pregătit înainte de lansare. După consultație revenim cu o soluție și un preț clar.</p></details>
+      <details><summary>Care e bugetul minim pentru reclamă?</summary><p>Lucrăm cu bugete de reclamă de la 1&nbsp;000&nbsp;€ pe lună (cam 20&nbsp;000 de lei), plătite direct în conturile tale Meta și Google. Sub acest prag, strategia și optimizarea costă mai mult decât poate aduce reclama. Dacă ești sub prag, îți spunem sincer ce poți face singur până atunci.</p></details>
       <details><summary>De ce trebuie să vă spun marja și vânzările?</summary><p>Fără ele, orice reclamă e o ghicitoare. Din cifre aflăm cât îți poți permite să plătești pentru o vânzare. Datele rămân confidențiale.</p></details>
       <details><summary>În cât timp văd rezultate?</summary><p>Primele vânzări măsurate apar în primele săptămâni după lansare. Rezultate stabile, pe care poți construi, vin de regulă în 2–3 luni.</p></details>
       <details><summary>Lucrați și cu site-ul meu actual?</summary><p>Da. Dacă site-ul pierde cumpărători, îți arătăm unde și îl reparăm. Avem echipă de dezvoltare.</p></details>
@@ -532,221 +543,19 @@
   </div>
 </section>
 
-<!-- [ 10 ] CONSULTAȚIE GRATUITĂ: acțiunea principală a paginii -->
-<section class="cta apply book" id="consultatie" data-block="consultatie">
-  <div class="wrap apply-in">
-    <div class="apply-head reveal">
-      <div class="eyebrow">[ 10 ] Consultație gratuită</div>
+<!-- [ 10 ] FINAL: următorul pas (formularele se deschid în ferestre) -->
+<section class="cta lp-final" id="final" data-block="final">
+  <div class="wrap cta-in">
+    <div class="reveal">
+      <div class="eyebrow">[ 10 ] Următorul pas</div>
       <h2>Programează o consultație gratuită de 30 de minute.</h2>
-      <p class="lead">Un apel video online. Ne uităm împreună la magazinul tău și la cifrele lui. Fără obligații.</p>
-      <ul class="dash book-get">
-        <li>Ce merge și ce nu în reclama de acum</li>
-        <li>Cât îți poți permite să plătești pentru o vânzare</li>
-        <li>Dacă suntem potriviți pentru magazinul tău</li>
-      </ul>
-      <div class="apply-direct">
-        <span class="mono">Preferi să ne scrii?</span>
-        <a class="btn btn-ghost" href="#formular" data-cta="booking-to-form">Hai să discutăm despre proiectul tău</a>
-        <a class="qc" href="https://t.me/+37367495211" target="_blank" rel="noopener" data-track="click_telegram" data-loc="booking"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5 2.8 9.7c-1 .4-1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3-14.6c.3-1.2-.4-1.8-1.1-1.5z"/><path d="m7.5 12.6 10.8-6.8"/></svg><span>Telegram</span></a>
-      </div>
+      <p class="lead">Online, fără obligații. Afli cât îți permiți să plătești pentru o vânzare și unde pierzi bani acum.</p>
     </div>
-
-    <form class="apply-form book-form" id="book" novalidate>
-      <fieldset>
-        <legend>Alege ziua și ora</legend>
-        <p class="hint">30 de minute, online. Îți confirmăm ora și îți trimitem linkul de apel.</p>
-        <div class="q">Ce zi îți convine?</div>
-        <div class="chips" data-name="zi" data-days data-required></div>
-        <div class="q">La ce oră?</div>
-        <div class="chips" data-name="ora" data-required>
-          <label><input type="radio" name="ora" value="10:00–12:00"><span>10:00–12:00</span></label>
-          <label><input type="radio" name="ora" value="12:00–14:00"><span>12:00–14:00</span></label>
-          <label><input type="radio" name="ora" value="14:00–16:00"><span>14:00–16:00</span></label>
-          <label><input type="radio" name="ora" value="16:00–18:00"><span>16:00–18:00</span></label>
-        </div>
-        <div class="row2">
-          <label class="fld">Nume<input name="nume" autocomplete="name" required></label>
-          <label class="fld">Telefon<input name="telefon" type="tel" autocomplete="tel" placeholder="+373 …" required></label>
-        </div>
-        <label class="fld">Link la site sau Instagram <small>(opțional)</small><input name="site" placeholder="magazinul-tau.md"></label>
-        <div class="q">Unde îți confirmăm ora?</div>
-        <div class="chips" data-name="confirmare" data-required>
-          <label><input type="radio" name="confirmare" value="WhatsApp"><span>WhatsApp</span></label>
-          <label><input type="radio" name="confirmare" value="Telegram"><span>Telegram</span></label>
-          <label><input type="radio" name="confirmare" value="Apel telefonic"><span>Apel telefonic</span></label>
-        </div>
-        <label class="check"><input type="checkbox" name="acord" required> <span>Sunt de acord ca datele mele să fie folosite doar pentru a programa consultația.</span></label>
-      </fieldset>
-
-      <input type="hidden" name="tip" value="consultatie"><input type="hidden" name="varianta"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="fbclid"><input type="hidden" name="video_procent">
-
-      <div class="apply-nav">
-        <p class="book-note" hidden>Se deschide WhatsApp cu cererea completată. Trebuie doar să apeși „Trimite”.</p>
-        <button type="submit" class="btn btn-primary">Programează consultația</button>
-      </div>
-
-      <div class="apply-done" hidden>
-        <div class="eyebrow">Gata</div>
-        <h3>Mulțumim! Am primit cererea.</h3>
-        <p>Îți confirmăm ora în aceeași zi lucrătoare, pe canalul ales, și îți trimitem linkul pentru apelul video.</p>
-      </div>
-    </form>
-  </div>
-</section>
-
-<!-- [ 11 ] FORMULAR -->
-<section class="cta apply" id="formular" data-block="formular">
-  <div class="wrap apply-in">
-    <div class="apply-head reveal">
-      <div class="eyebrow">[ 11 ] Despre proiectul tău</div>
-      <h2>Hai să discutăm despre proiectul tău.</h2>
-      <p class="lead">Preferi să scrii în loc de un apel? Spune-ne despre magazin în cam 3 minute și revenim cu o soluție. Cu cât răspunsurile sunt mai exacte, cu atât soluția e mai concretă.</p>
-      <a class="more apply-back" href="#consultatie" data-cta="form-to-booking"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></i>Sau programează consultația gratuită</a>
-      <div class="apply-direct">
-        <span class="mono">Preferi să vorbim direct?</span>
-        <a class="qc" href="https://wa.me/37367495211" target="_blank" rel="noopener" data-track="click_whatsapp" data-loc="form">WhatsApp</a>
-        <a class="qc" href="https://t.me/+37367495211" target="_blank" rel="noopener" data-track="click_telegram" data-loc="form">Telegram</a>
-        <a class="qc" href="tel:+37367495211" data-track="click_phone" data-loc="form">+373 67 495 211</a>
-      </div>
+    <div class="cta-actions reveal" style="--i:2">
+      <a class="btn btn-primary" href="#consultatie" data-cta="final-booking">Programează consultația <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="btn btn-ghost" href="#formular" data-cta="final-form">Hai să discutăm despre proiectul tău</a>
+      <a class="qc" href="https://t.me/+37367495211" target="_blank" rel="noopener" data-track="click_telegram" data-loc="final"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5 2.8 9.7c-1 .4-1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3-14.6c.3-1.2-.4-1.8-1.1-1.5z"/><path d="m7.5 12.6 10.8-6.8"/></svg><span>Telegram</span></a>
     </div>
-
-    <form class="apply-form" id="apply" novalidate>
-      <div class="apply-progress" aria-hidden="true">
-        <ol><li class="on">Magazinul</li><li>Cifrele</li><li>Situația</li><li>Obiectivul</li><li>Contactul</li></ol>
-        <div class="bar"><i id="apply-bar"></i></div>
-      </div>
-      <p class="apply-step-label mono" id="apply-step-label" aria-live="polite">Pasul 1 din 5</p>
-
-      <fieldset class="step" data-step="1">
-        <legend>Magazinul</legend>
-        <label class="fld">Link la site sau Instagram<input name="site" placeholder="magazinul-tau.md" required></label>
-        <div class="q">Ce vinzi?</div>
-        <div class="chips" data-name="categorie" data-required>
-          <label><input type="radio" name="categorie" value="Haine și încălțăminte"><span>Haine și încălțăminte</span></label>
-          <label><input type="radio" name="categorie" value="Produse pentru copii"><span>Produse pentru copii</span></label>
-          <label><input type="radio" name="categorie" value="Casă și interior"><span>Casă și interior</span></label>
-          <label><input type="radio" name="categorie" value="Cosmetice"><span>Cosmetice</span></label>
-          <label><input type="radio" name="categorie" value="Electronice"><span>Electronice</span></label>
-          <label><input type="radio" name="categorie" value="Alimente"><span>Alimente</span></label>
-          <label><input type="radio" name="categorie" value="Altceva"><span>Altceva</span></label>
-        </div>
-        <div class="q">De cât timp vinzi online?</div>
-        <div class="chips" data-name="vechime" data-required>
-          <label><input type="radio" name="vechime" value="Sub 1 an"><span>Sub 1 an</span></label>
-          <label><input type="radio" name="vechime" value="1–3 ani"><span>1–3 ani</span></label>
-          <label><input type="radio" name="vechime" value="Peste 3 ani"><span>Peste 3 ani</span></label>
-        </div>
-        <div class="q">Ai privit videoul?</div>
-        <div class="chips" data-name="video" data-required>
-          <label><input type="radio" name="video" value="Da, tot"><span>Da, tot</span></label>
-          <label><input type="radio" name="video" value="Parțial"><span>Parțial</span></label>
-          <label><input type="radio" name="video" value="Nu încă"><span>Nu încă</span></label>
-        </div>
-        <p class="video-nudge" hidden>Îți recomandăm să-l privești: răspunde la multe întrebări și ne ajută să vorbim concret. <a href="#video">Mergi la video</a></p>
-      </fieldset>
-
-      <fieldset class="step" data-step="2" hidden>
-        <legend>Cifrele</legend>
-        <p class="hint">Intervale, nu cifre exacte. Răspunsurile rămân confidențiale.</p>
-        <div class="q">Vânzări online pe lună</div>
-        <div class="chips" data-name="vanzari" data-required>
-          <label><input type="radio" name="vanzari" value="Sub 50 000 lei"><span>Sub 50 000 lei</span></label>
-          <label><input type="radio" name="vanzari" value="50–200 mii lei"><span>50–200 mii</span></label>
-          <label><input type="radio" name="vanzari" value="200–500 mii lei"><span>200–500 mii</span></label>
-          <label><input type="radio" name="vanzari" value="500 mii – 1 mil lei"><span>500 mii – 1 mil</span></label>
-          <label><input type="radio" name="vanzari" value="Peste 1 mil lei"><span>Peste 1 mil</span></label>
-        </div>
-        <div class="q">Comanda medie</div>
-        <div class="chips" data-name="comanda" data-required>
-          <label><input type="radio" name="comanda" value="Sub 300 lei"><span>Sub 300 lei</span></label>
-          <label><input type="radio" name="comanda" value="300–700 lei"><span>300–700</span></label>
-          <label><input type="radio" name="comanda" value="700–1 500 lei"><span>700–1 500</span></label>
-          <label><input type="radio" name="comanda" value="Peste 1 500 lei"><span>Peste 1 500</span></label>
-        </div>
-        <div class="q">Marja medie</div>
-        <div class="chips" data-name="marja" data-required>
-          <label><input type="radio" name="marja" value="Sub 20%"><span>Sub 20%</span></label>
-          <label><input type="radio" name="marja" value="20–35%"><span>20–35%</span></label>
-          <label><input type="radio" name="marja" value="35–50%"><span>35–50%</span></label>
-          <label><input type="radio" name="marja" value="Peste 50%"><span>Peste 50%</span></label>
-          <label><input type="radio" name="marja" value="Nu știu exact"><span>Nu știu exact</span></label>
-        </div>
-        <div class="q">Buget lunar pentru reclamă, acum</div>
-        <div class="chips" data-name="buget" data-required>
-          <label><input type="radio" name="buget" value="Nu fac reclamă"><span>Nu fac reclamă</span></label>
-          <label><input type="radio" name="buget" value="Sub 5 000 lei"><span>Sub 5 000 lei</span></label>
-          <label><input type="radio" name="buget" value="5–15 mii lei"><span>5–15 mii</span></label>
-          <label><input type="radio" name="buget" value="15–40 mii lei"><span>15–40 mii</span></label>
-          <label><input type="radio" name="buget" value="Peste 40 mii lei"><span>Peste 40 mii</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="step" data-step="3" hidden>
-        <legend>Situația de azi</legend>
-        <div class="q">Cine face reclama acum?</div>
-        <div class="chips" data-name="cine" data-required>
-          <label><input type="radio" name="cine" value="Eu"><span>Eu</span></label>
-          <label><input type="radio" name="cine" value="Un freelancer"><span>Un freelancer</span></label>
-          <label><input type="radio" name="cine" value="O agenție"><span>O agenție</span></label>
-          <label><input type="radio" name="cine" value="Nimeni"><span>Nimeni</span></label>
-        </div>
-        <div class="q">Vezi din ce reclamă vine fiecare comandă?</div>
-        <div class="chips" data-name="masurare" data-required>
-          <label><input type="radio" name="masurare" value="Da"><span>Da</span></label>
-          <label><input type="radio" name="masurare" value="Parțial"><span>Parțial</span></label>
-          <label><input type="radio" name="masurare" value="Nu"><span>Nu</span></label>
-          <label><input type="radio" name="masurare" value="Nu știu"><span>Nu știu</span></label>
-        </div>
-        <div class="q">Lunile cele mai bune ale anului <small>(poți alege mai multe)</small></div>
-        <div class="chips months" data-name="sezon">
-          <label><input type="checkbox" name="sezon" value="Ian"><span>Ian</span></label><label><input type="checkbox" name="sezon" value="Feb"><span>Feb</span></label><label><input type="checkbox" name="sezon" value="Mar"><span>Mar</span></label><label><input type="checkbox" name="sezon" value="Apr"><span>Apr</span></label>
-          <label><input type="checkbox" name="sezon" value="Mai"><span>Mai</span></label><label><input type="checkbox" name="sezon" value="Iun"><span>Iun</span></label><label><input type="checkbox" name="sezon" value="Iul"><span>Iul</span></label><label><input type="checkbox" name="sezon" value="Aug"><span>Aug</span></label>
-          <label><input type="checkbox" name="sezon" value="Sep"><span>Sep</span></label><label><input type="checkbox" name="sezon" value="Oct"><span>Oct</span></label><label><input type="checkbox" name="sezon" value="Nov"><span>Nov</span></label><label><input type="checkbox" name="sezon" value="Dec"><span>Dec</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="step" data-step="4" hidden>
-        <legend>Obiectivul</legend>
-        <label class="fld">Ce vrei să obții în următoarele 6 luni?<textarea name="obiectiv" rows="3" placeholder="De exemplu: dublarea vânzărilor online fără să crească costul unei vânzări" required></textarea></label>
-        <label class="fld">Ce te-a oprit până acum? <small>(opțional)</small><textarea name="obstacol" rows="2"></textarea></label>
-        <div class="q">Când vrei să începi?</div>
-        <div class="chips" data-name="start" data-required>
-          <label><input type="radio" name="start" value="Acum"><span>Acum</span></label>
-          <label><input type="radio" name="start" value="În 1 lună"><span>În 1 lună</span></label>
-          <label><input type="radio" name="start" value="Doar mă informez"><span>Doar mă informez</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="step" data-step="5" hidden>
-        <legend>Contactul</legend>
-        <div class="row2">
-          <label class="fld">Nume<input name="nume" autocomplete="name" required></label>
-          <label class="fld">Telefon<input name="telefon" type="tel" autocomplete="tel" placeholder="+373 …" required></label>
-        </div>
-        <div class="q">Cum preferi să te contactăm?</div>
-        <div class="chips" data-name="contact" data-required>
-          <label><input type="radio" name="contact" value="WhatsApp"><span>WhatsApp</span></label>
-          <label><input type="radio" name="contact" value="Telegram"><span>Telegram</span></label>
-          <label><input type="radio" name="contact" value="Apel telefonic"><span>Apel telefonic</span></label>
-        </div>
-        <label class="check"><input type="checkbox" name="acord" required> <span>Sunt de acord ca datele mele să fie folosite doar pentru a răspunde la această cerere.</span></label>
-      </fieldset>
-
-      <!-- câmpuri ascunse: sursa traficului și varianta de landing -->
-      <input type="hidden" name="varianta"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="fbclid"><input type="hidden" name="video_procent">
-
-      <div class="apply-nav">
-        <button type="button" class="btn btn-ghost" data-back hidden>← Înapoi</button>
-        <button type="button" class="btn btn-primary" data-next>Mai departe →</button>
-        <button type="submit" class="btn btn-primary" data-submit hidden>Trimite răspunsurile</button>
-      </div>
-
-      <div class="apply-done" hidden>
-        <div class="eyebrow">Gata</div>
-        <h3>Mulțumim! Am primit răspunsurile.</h3>
-        <p>Le analizăm și revenim în cel mult 2 zile lucrătoare cu o soluție pentru magazinul tău, pe canalul pe care l-ai ales.</p>
-      </div>
-    </form>
   </div>
 </section>
 
@@ -760,10 +569,10 @@
         <li><a href="https://t.me/+37367495211" target="_blank" rel="noopener" data-track="click_telegram" data-loc="footer">Telegram</a></li>
       </ul></div>
       <div><h3>Pe pagină</h3><ul>
-        <li><a href="#diferit">Ce facem diferit</a></li><li><a href="#video">Cum lucrăm</a></li><li><a href="#caz">Rezultate</a></li><li><a href="#consultatie">Consultație gratuită</a></li><li><a href="#formular">Despre proiectul tău</a></li>
+        <li><a href="#diferit">Ce facem diferit</a></li><li><a href="#proces">Cum lucrăm</a></li><li><a href="#caz">Rezultate</a></li><li><a href="#consultatie">Consultație gratuită</a></li><li><a href="#formular">Despre proiectul tău</a></li>
       </ul></div>
     </div>
-    <div class="legal"><span>© <span id="year">2026</span> Helios Systems</span><span>Politica de confidențialitate · în pregătire</span></div>
+    <div class="legal"><span>© <span id="year">2026</span> „HELIOS SYSTEMS” S.R.L. · IDNO 1025600041313</span><span><a href="politica-de-confidentialitate.html">Politica de confidențialitate</a> · <button type="button" class="linkish" data-cookie-settings>Setări cookie</button></span></div>
   </div>
 </footer>
 
@@ -772,7 +581,211 @@
   <a class="go" href="#consultatie" data-cta="mobile-bar">Consultație gratuită</a>
 </nav>
 
+<!-- FEREASTRA 1: consultația gratuită (acțiunea principală). Se deschide din orice link #consultatie (lp.js › ferestre) -->
+<dialog class="pop" id="consultatie" aria-labelledby="pop-book-t">
+<button class="pop-x" type="button" aria-label="Închide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div class="pop-body">
+<section class="cta apply book" data-block="consultatie">
+  <div class="wrap apply-in">
+    <div class="apply-head">
+      <div class="eyebrow">Consultație gratuită · 30 min</div>
+      <h2 id="pop-book-t">Afli în 30 de minute unde pierzi bani din reclamă.</h2>
+      <p class="lead">Un apel video gratuit, fără obligații. Pleci cu trei răspunsuri:</p>
+      <ul class="dash book-get">
+        <li>Cât îți poți permite să plătești pentru o vânzare, calculat pe marja ta</li>
+        <li>Unde se pierd bani acum: în reclamă sau pe site</li>
+        <li>Dacă suntem potriviți. Dacă nu, îți spunem direct</li>
+      </ul>
+      <div class="who">
+        <img src="media/helios-ion-roman.webp" alt="Ion Roman, Helios Systems" width="895" height="1120" loading="lazy">
+        <div><span class="mono">Ține consultația</span><b>Ion Roman</b><span>Marketing și strategie, Helios Systems</span><small>Te sună personal ca să confirme ora.</small></div>
+      </div>
+    </div>
+
+    <form class="apply-form book-form" id="book" data-thanks="multumim-consultatie.html" novalidate>
+      <fieldset>
+        <legend>Alege ziua și ora</legend>
+        <p class="hint">Te sunăm ca să confirmăm ora, iar linkul pentru apel îl primești prin SMS.</p>
+        <div class="q">Ce zi îți convine?</div>
+        <div class="chips days" data-name="zi" data-days data-required></div>
+        <div class="q">La ce oră?</div>
+        <div class="chips slots" data-name="ora" data-required>
+          <label><input type="radio" name="ora" value="10:00–12:00"><span>10:00–12:00</span></label>
+          <label><input type="radio" name="ora" value="12:00–14:00"><span>12:00–14:00</span></label>
+          <label><input type="radio" name="ora" value="14:00–16:00"><span>14:00–16:00</span></label>
+          <label><input type="radio" name="ora" value="16:00–18:00"><span>16:00–18:00</span></label>
+        </div>
+        <div class="row2">
+          <label class="fld">Nume<input name="nume" autocomplete="name" required></label>
+          <label class="fld">Telefon<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="+373 …" required></label>
+        </div>
+        <label class="fld">Link la site sau Instagram <small>(opțional)</small><input name="site" placeholder="magazinul-tau.md"></label>
+        <div class="q">Cât investești lunar în reclamă?<span class="why">Ca să pregătim consultația pe bugetul tău. Doar reclama, plătită direct în conturile tale Meta și Google.</span></div>
+        <div class="chips" data-name="buget" data-required data-say="Bugetul tău e în zona cu care lucrăm. La consultație vedem cum îl împărțim după marjă și sezon." data-say-warn="Sincer: lucrăm cu bugete de reclamă de la 1&nbsp;000&nbsp;€ pe lună (cam 20&nbsp;000 de lei). Sub acest prag, munca noastră costă mai mult decât poate aduce reclama. Poți programa totuși consultația: îți spunem ce poți face singur până crește bugetul.">
+          <label data-say="Pornim curat. La consultație vedem ce buget are sens pentru marja ta și când merită să pornești reclama."><input type="radio" name="buget" value="Nu fac reclamă încă"><span>Nu fac reclamă încă</span></label>
+          <label data-warn><input type="radio" name="buget" value="Sub 10 000 lei"><span>Sub 10 000 lei</span></label>
+          <label data-warn><input type="radio" name="buget" value="10–20 mii lei"><span>10–20 mii lei</span></label>
+          <label><input type="radio" name="buget" value="20–50 mii lei"><span>20–50 mii lei</span></label>
+          <label><input type="radio" name="buget" value="Peste 50 mii lei"><span>Peste 50 mii lei</span></label>
+        </div>
+        <label class="check"><input type="checkbox" name="acord" required> <span>Sunt de acord ca datele mele să fie folosite pentru a programa consultația. Detalii în <a href="politica-de-confidentialitate.html" target="_blank">Politica de confidențialitate</a>.</span></label>
+      </fieldset>
+
+      <input type="hidden" name="tip" value="consultatie"><input type="hidden" name="varianta"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="fbclid"><input type="hidden" name="video_procent">
+
+      <div class="apply-nav">
+        <p class="book-note" hidden>Se deschide WhatsApp cu cererea completată. Trebuie doar să apeși „Trimite”.</p>
+        <button type="submit" class="btn btn-primary">Programează consultația</button>
+      </div>
+    </form>
+
+    <div class="apply-direct book-alt">
+      <span class="mono">Preferi să ne scrii?</span>
+      <a class="btn btn-ghost" href="#formular" data-cta="booking-to-form">Hai să discutăm despre proiectul tău</a>
+      <a class="qc" href="https://t.me/+37367495211" target="_blank" rel="noopener" data-track="click_telegram" data-loc="booking"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5 2.8 9.7c-1 .4-1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3-14.6c.3-1.2-.4-1.8-1.1-1.5z"/><path d="m7.5 12.6 10.8-6.8"/></svg><span>Telegram</span></a>
+    </div>
+  </div>
+</section>
+</div>
+</dialog>
+
+<!-- FEREASTRA 2: formularul în 4 pași (opțiunea secundară). Se deschide din orice link #formular.
+     Chestionar cu reacții: fiecare întrebare spune de ce întrebăm (.why), iar fiecare răspuns primește o reacție scurtă
+     despre cum lucrăm (data-say pe variantă sau pe grup; data-warn = sub pragul minim de buget, textul din data-say-warn). -->
+<dialog class="pop pop-sm" id="formular" aria-labelledby="pop-form-t">
+<button class="pop-x" type="button" aria-label="Închide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div class="pop-body">
+<section class="cta apply" data-block="formular">
+  <div class="wrap apply-in">
+    <div class="apply-head">
+      <div class="eyebrow">Despre proiectul tău</div>
+      <h2 id="pop-form-t">Hai să discutăm despre proiectul tău.</h2>
+      <p class="lead">4 pași scurți, cam 2 minute. Pe parcurs îți spunem și cum lucrăm, ca să știi din start dacă ne potrivim.</p>
+    </div>
+
+    <form class="apply-form" id="apply" data-thanks="multumim-proiect.html" novalidate>
+      <div class="apply-progress" aria-hidden="true">
+        <ol><li class="on">Magazinul</li><li>Cifrele</li><li>Situația</li><li>Contactul</li></ol>
+        <div class="bar"><i id="apply-bar"></i></div>
+      </div>
+      <p class="apply-step-label mono" id="apply-step-label" aria-live="polite">Pasul 1 din 4</p>
+
+      <fieldset class="step" data-step="1">
+        <legend>Magazinul</legend>
+        <label class="fld">Link la site sau Instagram<input name="site" placeholder="magazinul-tau.md" required></label>
+        <div class="q">Ce vinzi?</div>
+        <div class="chips" data-name="categorie" data-required data-say="Bine. Indiferent ce vinzi, pornim la fel: marja pe produse, sezonul și stocurile. Abia apoi reclama.">
+          <label><input type="radio" name="categorie" value="Haine și încălțăminte"><span>Haine și încălțăminte</span></label>
+          <label data-say="Avem un caz chiar din domeniul tău: Robertino.md, magazin pentru copii. În perioadele puternice, fiecare leu din reclamă a adus 10–12 lei vânzări."><input type="radio" name="categorie" value="Produse pentru copii"><span>Produse pentru copii</span></label>
+          <label><input type="radio" name="categorie" value="Casă și interior"><span>Casă și interior</span></label>
+          <label><input type="radio" name="categorie" value="Cosmetice"><span>Cosmetice</span></label>
+          <label><input type="radio" name="categorie" value="Electronice"><span>Electronice</span></label>
+          <label><input type="radio" name="categorie" value="Alimente"><span>Alimente</span></label>
+          <label data-say="Spune-ne mai multe la consultație. Am lucrat nu doar cu magazine, ci și cu fintech, aplicații și asigurări."><input type="radio" name="categorie" value="Altceva"><span>Altceva</span></label>
+        </div>
+        <div class="q">De cât timp vinzi online?</div>
+        <div class="chips" data-name="vechime" data-required>
+          <label data-say="La început, cel mai mult contează măsurarea. Dacă o punem corect de acum, fiecare leu cheltuit pe reclamă te învață ceva."><input type="radio" name="vechime" value="Sub 1 an"><span>Sub 1 an</span></label>
+          <label data-say="Ai deja istoric: vânzări, sezoane, clienți care revin. Cu asta lucrăm cel mai bine."><input type="radio" name="vechime" value="1–3 ani"><span>1–3 ani</span></label>
+          <label data-say="Ai clienți vechi, iar readucerea lor e de obicei cea mai ieftină vânzare. La Malath, polița adusă prin revenire a costat de 2 ori mai puțin."><input type="radio" name="vechime" value="Peste 3 ani"><span>Peste 3 ani</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="2" hidden>
+        <legend>Cifrele</legend>
+        <p class="hint">Intervale, nu cifre exacte. Răspunsurile rămân confidențiale.</p>
+        <div class="q">Vânzări online pe lună</div>
+        <div class="chips" data-name="vanzari" data-required>
+          <label><input type="radio" name="vanzari" value="Sub 50 000 lei"><span>Sub 50 000 lei</span></label>
+          <label><input type="radio" name="vanzari" value="50–200 mii lei"><span>50–200 mii lei</span></label>
+          <label><input type="radio" name="vanzari" value="200–500 mii lei"><span>200–500 mii lei</span></label>
+          <label><input type="radio" name="vanzari" value="500 mii – 1 mil lei"><span>500 mii – 1 mil lei</span></label>
+          <label><input type="radio" name="vanzari" value="Peste 1 mil lei"><span>Peste 1 mil lei</span></label>
+        </div>
+        <div class="q">Marja medie<span class="why">Din marjă calculăm cât poți plăti pentru o vânzare și tot să rămâi în profit.</span></div>
+        <div class="chips" data-name="marja" data-required>
+          <label data-say="Cu marjă mică, reclama trebuie ținută strâns: promovăm doar produsele care rămân în profit și mizăm pe clienții care revin."><input type="radio" name="marja" value="Sub 20%"><span>Sub 20%</span></label>
+          <label data-say="Marjă obișnuită în comerț. Aici contează ce produse alegi: unele aduc profitul, altele doar volumul."><input type="radio" name="marja" value="20–35%"><span>20–35%</span></label>
+          <label data-say="Marjă bună: îți permite să plătești mai mult pentru o vânzare și să crești mai repede decât concurenții."><input type="radio" name="marja" value="35–50%"><span>35–50%</span></label>
+          <label data-say="Marjă foarte bună: îți permite să plătești mai mult pentru o vânzare și să crești mai repede decât concurenții."><input type="radio" name="marja" value="Peste 50%"><span>Peste 50%</span></label>
+          <label data-say="E în regulă, mulți nu o știu exact. O calculăm împreună: e primul lucru pe care îl facem."><input type="radio" name="marja" value="Nu știu exact"><span>Nu știu exact</span></label>
+        </div>
+        <div class="q">Cât poți investi lunar în reclamă?<span class="why">Doar bugetul de reclamă, plătit direct în Meta și Google, în conturile tale.</span></div>
+        <div class="chips" data-name="buget" data-required data-say="Bugetul tău e în zona cu care lucrăm. Îl împărțim după marjă și sezon, nu egal pe toate lunile." data-say-warn="Sincer: lucrăm cu bugete de reclamă de la 1&nbsp;000&nbsp;€ pe lună (cam 20&nbsp;000 de lei). Sub acest prag, strategia, măsurarea și optimizarea costă mai mult decât pot aduce, și n-ar fi corect față de tine. Completează totuși formularul: îți spunem ce poți face singur până crește bugetul.">
+          <label data-say="Pornim curat. La consultație vedem ce buget are sens pentru marja ta și când merită să pornești reclama."><input type="radio" name="buget" value="Nu fac reclamă încă"><span>Nu fac reclamă încă</span></label>
+          <label data-warn><input type="radio" name="buget" value="Sub 10 000 lei"><span>Sub 10 000 lei</span></label>
+          <label data-warn><input type="radio" name="buget" value="10–20 mii lei"><span>10–20 mii lei</span></label>
+          <label><input type="radio" name="buget" value="20–50 mii lei"><span>20–50 mii lei</span></label>
+          <label><input type="radio" name="buget" value="Peste 50 mii lei"><span>Peste 50 mii lei</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="3" hidden>
+        <legend>Situația de azi</legend>
+        <div class="q">Cine face reclama acum?</div>
+        <div class="chips" data-name="cine" data-required>
+          <label data-say="Faci deja mult. Preluăm reclama, iar conturile rămân ale tale, cu tot istoricul."><input type="radio" name="cine" value="Eu"><span>Eu</span></label>
+          <label data-say="Nu trebuie să închei colaborarea ca să vorbim. Putem începe cu o a doua părere pe contul tău."><input type="radio" name="cine" value="Un freelancer"><span>Un freelancer</span></label>
+          <label data-say="Nu trebuie să închei colaborarea ca să vorbim. Putem începe cu o a doua părere pe contul tău."><input type="radio" name="cine" value="O agenție"><span>O agenție</span></label>
+          <label data-say="Pornim curat: întâi măsurarea, apoi reclama. Așa știi din prima zi din ce reclamă vine fiecare comandă."><input type="radio" name="cine" value="Nimeni"><span>Nimeni</span></label>
+        </div>
+        <div class="q">Vezi din ce reclamă vine fiecare comandă?</div>
+        <div class="chips" data-name="masurare" data-required data-say="Așa e la majoritatea magazinelor. La Robertino am pornit tot de aici: Meta și Google legate într-un singur raport. Fără asta, bugetul se împarte după impresie.">
+          <label data-say="Foarte bine. Avem de la ce porni, iar primele concluzii vin mai repede."><input type="radio" name="masurare" value="Da"><span>Da</span></label>
+          <label><input type="radio" name="masurare" value="Parțial"><span>Parțial</span></label>
+          <label><input type="radio" name="masurare" value="Nu"><span>Nu</span></label>
+          <label><input type="radio" name="masurare" value="Nu știu"><span>Nu știu</span></label>
+        </div>
+        <div class="q">Când vrei să începi?</div>
+        <div class="chips" data-name="start" data-required>
+          <label data-say="Bine. Primele vânzări măsurate apar de regulă în primele săptămâni după lansare."><input type="radio" name="start" value="Acum"><span>Acum</span></label>
+          <label data-say="Timp bun: punem la punct măsurarea și site-ul înainte de lansare."><input type="radio" name="start" value="În 1 lună"><span>În 1 lună</span></label>
+          <label data-say="Nicio presiune. Îți trimitem soluția, iar decizia o iei când ești gata."><input type="radio" name="start" value="Doar mă informez"><span>Doar mă informez</span></label>
+        </div>
+        <label class="fld">Ce vrei să obții în următoarele 6 luni? <small>(opțional)</small><textarea name="obiectiv" rows="2" placeholder="De exemplu: dublarea vânzărilor online fără să crească costul unei vânzări"></textarea></label>
+      </fieldset>
+
+      <fieldset class="step" data-step="4" hidden>
+        <legend>Contactul</legend>
+        <div class="row2">
+          <label class="fld">Nume<input name="nume" autocomplete="name" required></label>
+          <label class="fld">Telefon<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="+373 …" required></label>
+        </div>
+        <div class="q">Cum preferi să te contactăm?</div>
+        <div class="chips" data-name="contact" data-required>
+          <label><input type="radio" name="contact" value="WhatsApp"><span>WhatsApp</span></label>
+          <label><input type="radio" name="contact" value="Telegram"><span>Telegram</span></label>
+          <label><input type="radio" name="contact" value="Apel telefonic"><span>Apel telefonic</span></label>
+        </div>
+        <label class="check"><input type="checkbox" name="acord" required> <span>Sunt de acord ca datele mele să fie folosite pentru a răspunde la această cerere. Detalii în <a href="politica-de-confidentialitate.html" target="_blank">Politica de confidențialitate</a>.</span></label>
+      </fieldset>
+
+      <!-- câmpuri ascunse: sursa traficului și varianta de landing -->
+      <input type="hidden" name="varianta"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="fbclid"><input type="hidden" name="video_procent">
+
+      <div class="apply-nav">
+        <button type="button" class="btn btn-ghost" data-back hidden>← Înapoi</button>
+        <button type="button" class="btn btn-primary" data-next>Mai departe →</button>
+        <button type="submit" class="btn btn-primary" data-submit hidden>Trimite răspunsurile</button>
+      </div>
+    </form>
+
+    <div class="apply-foot">
+      <a class="more apply-back" href="#consultatie" data-cta="form-to-booking"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></i>Sau programează consultația gratuită</a>
+      <div class="apply-direct">
+        <span class="mono">Preferi să vorbim direct?</span>
+        <a class="qc" href="https://wa.me/37367495211" target="_blank" rel="noopener" data-track="click_whatsapp" data-loc="form">WhatsApp</a>
+        <a class="qc" href="https://t.me/+37367495211" target="_blank" rel="noopener" data-track="click_telegram" data-loc="form">Telegram</a>
+        <a class="qc" href="tel:+37367495211" data-track="click_phone" data-loc="form">+373 67 495 211</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</dialog>
+
 <div class="lightbox" id="lightbox"><img alt=""></div>
-<script src="lp.js?v=2026-12-15"></script>
+<script src="consent.js?v=2026-12-15"></script>
+<script src="lp.js?v=2026-12-15-3"></script>
 </body>
 </html>
