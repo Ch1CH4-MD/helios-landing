@@ -40,6 +40,22 @@ media/rendly/*
 !media/rendly/app-editor.webp
 !media/rendly/app-batch.webp
 !media/rendly/landing-pricing.webp
+# rendly.html
+!media/rendly/app-batch-1000.webp
+!media/rendly/app-editor-1000.webp
+!media/rendly/app-outputs-v2-1000.webp
+!media/rendly/app-outputs-v2.webp
+!media/rendly/deck-5-1000.webp
+!media/rendly/feed-carousel.webp
+!media/rendly/feed-catalog.webp
+!media/rendly/feed-collection.webp
+!media/rendly/feed-videocat.webp
+!media/rendly/fie-after-1000.webp
+!media/rendly/poster-1-1000.webp
+!media/rendly/poster-5-1000.webp
+!media/rendly/robertino-after.webp
+!media/rendly/robertino-before.webp
+!media/rendly/sm-editor-1000.webp
 !media/robertino/
 media/robertino/*
 !media/robertino/campaign-anniversary-1000.webp

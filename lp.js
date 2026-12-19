@@ -498,10 +498,16 @@
           return;
         }
       } else {
+        // Alt landing (ex. rendly.html) își pune propriul început (data-intro) și propriile întrebări (.chips[data-label]).
+        const asked = $$('.chips[data-label]', book).map((g) => {
+          const v = $('input:checked', g)?.value;
+          return v ? `${g.dataset.label}: ${v}` : '';
+        });
         msg = [
-          'Bună ziua! Vreau să programez o consultație gratuită de 30 de minute, online.',
+          book.dataset.intro || 'Bună ziua! Vreau să programez o consultație gratuită de 30 de minute, online.',
           `Ziua: ${data.zi}`, `Ora: ${data.ora}`, `Nume: ${data.nume.trim()}`, `Telefon: ${data.telefon.trim()}`,
-          data.site?.trim() ? `Site: ${data.site.trim()}` : '', `Buget de reclamă pe lună: ${data.buget}`, source(),
+          data.site?.trim() ? `Site: ${data.site.trim()}` : '',
+          ...(asked.length ? asked : [`Buget de reclamă pe lună: ${data.buget}`]), source(),
         ].filter(Boolean).join('\n');
         window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       }

@@ -7,6 +7,9 @@
 | `ecommerce.html` | Landing Helios Shop: site de companie, magazin online și integrare 1C |
 | `ecommerce.css` / `ecommerce.js` | Stiluri și interacțiuni izolate pentru landingul e-commerce |
 | `dev.html` | Landingul pentru Development („Development asumat”, pachete €500 / €1 200 / €2 000) |
+| `rendly.html` | Landing Rendly (LP-3): reclame de catalog cu brand, preț și reducere. Înainte/după, prețuri, consultație gratuită |
+| `rendly.css` / `rendly.js` | Stiluri și interacțiuni doar pentru landingul Rendly (comparația înainte/după) |
+| `multumim-rendly.html` | Pagina de mulțumire după programarea consultației Rendly (`Schedule`) |
 | `shared.css` | Sistemul de design preluat de pe ion-roman.vercel.app (neschimbat) |
 | `lp.css` | Componentele noi ale landingului (infografic, derulare orizontală, formular…) |
 | `lp.js` | Comportament + măsurare (dataLayer) |
@@ -65,3 +68,11 @@ Formularele se trimit **după ultimul pas**. Când `LEAD_ENDPOINT` din `lp.js` a
 - `window.heliosConsent.get()` → `{ analytics, marketing }` sau `null`; `heliosConsent.open()` redeschide setările (butonul „Setări cookie” din subsol).
 - Meta Pixel: înainte de `fbq('init')`, `fbq('consent', marketing ? 'grant' : 'revoke')`. La alegere, `consent.js` apelează singur `fbq('consent', …)` dacă Pixelul e deja încărcat.
 - `thank_you_view` se trimite **o singură dată** pe trimitere (nu la reîncărcare sau vizită directă) și poartă `variant` din formular.
+
+## Rendly (`rendly.html`)
+
+- Același sistem de design (`shared.css`, `lp.css`, `lp.js`); în plus doar `rendly.css` și `rendly.js`.
+- Fără video pe pagină: reel-ul Rendly e pentru reclamă (targetare), nu pentru landing.
+- Înainte/după: `media/rendly/robertino-before.webp` / `robertino-after.webp`. Evenimentul `compare_use` la prima tragere a liniei.
+- Programarea: același `#book` din `lp.js`. Mesajul pentru WhatsApp începe cu `data-intro` din formular și conține răspunsurile din `.chips[data-label]` (produse în catalog, reclame de catalog). Fără `data-intro` / `data-label` (marketing.html), mesajul rămâne ca înainte.
+- Prețurile (29 € / 79 € / Business la cerere, prima lună gratuită) sunt cele de pe rendly.md.
