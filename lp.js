@@ -59,6 +59,9 @@
     const SPEED = small ? 950 : 1250; // adâncime parcursă pe secundă
     const GOLDEN = 2.39996; // unghiul de aur: ecranele se împrăștie uniform în jurul centrului
     const TILT = small ? 38 : 50;
+    // Perspectiva stă pe fiecare ecran, nu pe un spațiu 3D comun: Safari și browserul din
+    // Instagram (WebKit) sortau ecranele peste masca albă și ignorau blur-ul. Ordinea o dăm noi.
+    const P = small ? 600 : 900;
     const cards = [];
     for (let i = 0; i < N; i++) {
       const [src, w, h] = shots[i];
@@ -88,8 +91,10 @@
         const ry = -Math.sign(cx) * TILT * Math.abs(cx);
         const rx = Math.sign(cy) * TILT * Math.abs(cy);
         const blur = c.z > -250 ? Math.min(12, (c.z + 250) / 70) : t < 0.22 ? (1 - t / 0.22) * 3 : 0;
-        c.el.style.transform = `translate3d(${cx * c.rad * W}px, ${cy * c.rad * H}px, ${c.z}px) rotateY(${ry}deg) rotateX(${rx}deg)`;
-        c.el.style.opacity = Math.min(1, t / 0.16).toFixed(3);
+        c.el.style.transform = `perspective(${P}px) translate3d(${cx * c.rad * W}px, ${cy * c.rad * H}px, ${c.z}px) rotateY(${ry}deg) rotateX(${rx}deg)`;
+        c.el.style.zIndex = Math.round(c.z - FAR);
+        // Ecranele care au trecut de cameră nu se desenează (Chrome le ascundea singur, WebKit nu).
+        c.el.style.opacity = Math.max(0, Math.min(1, t / 0.16, (P - 60 - c.z) / 120)).toFixed(3);
         c.el.style.filter = `blur(${blur.toFixed(1)}px) grayscale(${Math.max(0, 1 - t * 1.7).toFixed(2)})`;
       }
       if (!reduce) raf = requestAnimationFrame(frame);

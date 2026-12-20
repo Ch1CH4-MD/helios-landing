@@ -11,12 +11,12 @@ a.kpi { text-decoration: none; color: inherit; }
 @media (max-width: 767px) { .lp-numbers .numbers-in { grid-template-columns: 1fr 1fr; } .lp-numbers .kpi:nth-child(2) { border-right: 0; } }
 
 /* ---------- hero: tunelul de ecrane ---------- */
-.warp { position: absolute; inset: 0; z-index: 1; overflow: hidden; perspective: 900px; perspective-origin: 50% 58%; pointer-events: none; opacity: 0; animation: fade 1.4s ease-out .5s forwards; }
-.warp-stage { position: absolute; left: 50%; top: 58%; width: 0; height: 0; transform-style: preserve-3d; }
+.warp { position: absolute; inset: 0; z-index: 1; overflow: hidden; isolation: isolate; pointer-events: none; opacity: 0; animation: fade 1.4s ease-out .5s forwards; }
+.warp-stage { position: absolute; z-index: 0; left: 50%; top: 58%; width: 0; height: 0; }
 .warp-card { position: absolute; left: 0; top: 0; margin: 0; border-radius: 10px; overflow: hidden; background: #e9e9e7; box-shadow: 0 30px 60px rgba(0,0,0,.18); backface-visibility: hidden; will-change: transform, filter, opacity; }
 .warp-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* lumina din centru: textul rămâne lizibil peste ecrane */
-.warp::after { content: ''; position: absolute; left: 50%; top: 58%; width: min(1240px, 130vw); height: min(640px, 82vh); transform: translate(-50%, -50%); background: radial-gradient(closest-side, var(--bg) 48%, rgba(252,252,252,.9) 66%, rgba(252,252,252,0)); }
+.warp::after { content: ''; position: absolute; z-index: 1; left: 50%; top: 58%; width: min(1240px, 130vw); height: min(640px, 82vh); transform: translate(-50%, -50%); background: radial-gradient(closest-side, var(--bg) 48%, rgba(252,252,252,.9) 66%, rgba(252,252,252,0)); }
 /* rândul de sus rămâne lizibil când un ecran trece prin spatele lui */
 .hero-top { background: linear-gradient(var(--bg) 70%, rgba(252,252,252,0)); }
 .warp-copy { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: clamp(40px, 6vh, 80px) var(--pad) clamp(96px, 12vh, 140px); }
@@ -33,7 +33,6 @@ a.kpi { text-decoration: none; color: inherit; }
 .warp-proof { margin-top: 28px; font: 400 10px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
 .warp-proof:hover { color: #111; border-color: #111; }
 @media (max-width: 767px) {
-  .warp { perspective: 600px; }
   .warp::after { width: 110vw; height: 44vh; background: radial-gradient(closest-side, rgba(252,252,252,.92) 40%, rgba(252,252,252,.6) 68%, rgba(252,252,252,0)); }
   .warp-copy { padding: 56px var(--pad) 72px; }
   .hero .warp-copy .acts .btn { width: 100%; }
