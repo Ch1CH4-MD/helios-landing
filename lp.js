@@ -52,25 +52,34 @@
     const stage = $('.warp-stage', warp);
     let shots = [];
     try { shots = JSON.parse(warp.dataset.shots); } catch { /* fără ecrane */ }
-    const small = innerWidth < 768;
-    const N = Math.min(shots.length, small ? 12 : 16);
+    // Telefon sau desktop: urmărim breakpoint-ul din CSS, nu îl citim o singură dată.
+    // Browserul din Instagram raportează la încărcare o lățime de desktop, apoi se corectează;
+    // fără asta, pe telefon apăreau ecranele mari de desktop peste text.
+    const mq = matchMedia('(max-width: 767px)');
+    let small, N, SPEED, TILT;
     const radius = () => (small ? 0.75 : 0.85) + Math.random() * 0.3; // cât de departe de centru trec ecranele
     const FAR = -3600, NEAR = 700, SPAN = NEAR - FAR;
-    const SPEED = small ? 950 : 1250; // adâncime parcursă pe secundă
     const GOLDEN = 2.39996; // unghiul de aur: ecranele se împrăștie uniform în jurul centrului
-    const TILT = small ? 38 : 50;
-    const cards = [];
-    for (let i = 0; i < N; i++) {
-      const [src, w, h] = shots[i];
-      const ratio = h / w;
-      const width = (small ? 190 : 280) * (0.8 + Math.random() * 0.45) * (ratio > 1.3 ? 0.65 : 1);
+    const cards = shots.slice(0, 16).map(([src, w, h], i) => {
       const el = document.createElement('figure');
       el.className = 'warp-card';
-      el.style.cssText = `width:${width}px;height:${width * ratio}px;margin:${-width * ratio / 2}px 0 0 ${-width / 2}px`;
       el.innerHTML = `<img src="${src}" alt="" decoding="async">`;
       stage.append(el);
-      cards.push({ el, angle: i * GOLDEN, rad: radius(), z: FAR + (i / N) * SPAN });
-    }
+      return { el, ratio: h / w, k: 0.8 + Math.random() * 0.45, angle: i * GOLDEN, rad: 0, z: 0 };
+    });
+    const fit = () => {
+      small = mq.matches;
+      N = Math.min(cards.length, small ? 12 : 16);
+      SPEED = small ? 950 : 1250; // adâncime parcursă pe secundă
+      TILT = small ? 38 : 50;
+      cards.forEach((c, i) => {
+        const width = (small ? 190 : 280) * c.k * (c.ratio > 1.3 ? 0.65 : 1);
+        c.el.style.cssText = `width:${width}px;height:${width * c.ratio}px;margin:${-width * c.ratio / 2}px 0 0 ${-width / 2}px` + (i < N ? '' : ';display:none');
+        c.rad = radius();
+        c.z = FAR + (i / N) * SPAN;
+      });
+    };
+    fit();
 
     let last = 0, raf = 0, boost = 0, lastY = scrollY;
     const frame = (now) => {
@@ -79,7 +88,8 @@
       const v = SPEED * (1 + boost);
       boost *= 0.93;
       const W = innerWidth * 0.5, H = innerHeight * 0.5;
-      for (const c of cards) {
+      for (let i = 0; i < N; i++) {
+        const c = cards[i];
         c.z += v * dt;
         if (c.z > NEAR) { c.z -= SPAN; c.angle += GOLDEN * 5; c.rad = radius(); }
         const cx = Math.cos(c.angle), cy = Math.sin(c.angle);
@@ -94,6 +104,8 @@
       }
       if (!reduce) raf = requestAnimationFrame(frame);
     };
+    // La schimbarea breakpoint-ului (Instagram după încărcare, rotirea ecranului) refacem ecranele.
+    mq.addEventListener?.('change', () => { fit(); if (!raf) { last = 0; frame(0); stop(); } });
     const start = () => { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(frame); } };
     const stop = () => { cancelAnimationFrame(raf); raf = 0; };
     frame(0); // poziția inițială (și imaginea statică dacă mișcarea e redusă)
